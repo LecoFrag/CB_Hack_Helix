@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELIX DYNAMICS // GLOBAL INTRANET</title>
+    <style>
+        /* === ESTÉTICA CORPORATIVA CLEAN === */
+        :root {
+            --helix-blue: #0055ff;
+            --helix-dark: #002266;
+            --helix-light: #eef2f9;
+            --text-grey: #444;
+            --alert-red: #d90000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #dadde6;
+            color: var(--text-grey);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 250px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #ccc;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        .logo-area {
+            height: 80px;
+            background: var(--helix-dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background-color: var(--helix-light);
+            color: var(--helix-blue);
+            border-left: 4px solid var(--helix-blue);
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Conteúdo */
+        #main-content {
+            flex-grow: 1;
+            background: #f4f6f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            height: 60px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .security-badge {
+            background: var(--alert-red);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+
+        .content-pane {
+            padding: 30px;
+            overflow-y: auto;
+            height: calc(100vh - 60px);
+            display: none;
+        }
+
+        .content-pane.active-pane {
+            display: block;
+        }
+
+        h2 {
+            color: var(--helix-dark);
+            border-bottom: 2px solid var(--helix-blue);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Tabelas e Paginação */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            font-size: 0.85rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: var(--helix-light);
+            color: var(--helix-dark);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        .pagination-row {
+            text-align: center;
+            color: var(--helix-blue);
+            font-weight: bold;
+            cursor: pointer;
+            background: #fdfdfd;
+        }
+
+        .pagination-row:hover {
+            background: #eef2f9;
+        }
+
+        /* Busca */
+        .search-bar-container {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button.btn-primary {
+            background: var(--helix-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button.btn-primary:hover {
+            background: var(--helix-dark);
+        }
+
+        /* Resultado Secreto */
+        .secret-result {
+            border: 1px solid var(--helix-blue);
+            background: #eefbff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .tag-bio {
+            background: #ffeb3b;
+            color: #333;
+        }
+
+        .tag-sec {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Dashboard */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Ajustado para 3 colunas */
+        .dash-card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dash-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Projeto Ômega - Modal Corporativo High-Level */
+        .omega-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 9, 20, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .omega-modal {
+            background-color: #f8fafc;
+            /* Fundo simulando um documento real */
+            border: 1px solid #94a3b8;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.1);
+            width: 85vw;
+            max-width: 1100px;
+            max-height: 90vh;
+            display: flex;
+            position: relative;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #1e293b;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .omega-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #64748b;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 10;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .omega-close:hover {
+            color: #0f172a;
+        }
+
+        .omega-sidebar {
+            width: 280px;
+            border-right: 1px solid #e2e8f0;
+            padding: 30px 20px;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            z-index: 3;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            /* Fonte tech apenas nos dados */
+        }
+
+        .omega-content {
+            flex-grow: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            z-index: 3;
+            position: relative;
+            background-image:
+                radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            /* Textura sutil de papel/grid */
+        }
+
+        /* Typography and Effects */
+        .omega-header {
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 1.25rem;
+            text-align: left;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .omega-top-secret-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 6px 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .omega-text {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #334155;
+            text-align: justify;
+        }
+
+        .omega-text p {
+            margin-bottom: 1em;
+        }
+
+        .redacted {
+            background-color: #0f172a;
+            color: transparent;
+            padding: 0 4px;
+            cursor: not-allowed;
+            user-select: none;
+            display: inline-block;
+            min-width: 40px;
+            height: 1.2em;
+            vertical-align: middle;
+            border-radius: 2px;
+        }
+
+        /* Efeito sutil ao tentar selecionar texto censurado */
+        .redacted::selection {
+            background: #0f172a;
+            color: transparent;
+        }
+
+        .omega-sidebar-item {
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .omega-sidebar-item strong {
+            display: block;
+            color: #0f172a;
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .omega-sidebar-item span {
+            color: #334155;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .omega-status-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .omega-status-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .omega-status-list li:last-child {
+            border-bottom: none;
+        }
+
+        .omega-logo-area {
+            text-align: center;
+            margin-top: auto;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .omega-holo {
+            font-size: 2.5rem;
+            color: #0284c7;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Attachment */
+        .omega-attachment {
+            margin-top: 40px;
+            padding: 15px 20px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #0284c7;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .omega-attachment:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .omega-attachment svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            fill: currentColor;
+        }
+
+        /* Sec Alert in Sidebar */
+        .sec-alert {
+            background: #fef2f2;
+            border-left: 3px solid #ef4444;
+            padding: 10px;
+            font-size: 0.8rem;
+            color: #991b1b;
+            margin-top: 10px;
+        }
+
+        /* Attachment Viewer */
+        #attachment-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        #attachment-viewer img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 4px solid #fff;
+            border-radius: 4px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        #attachment-viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+            font-family: sans-serif;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        #attachment-viewer-close:hover {
+            opacity: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Blinking box for Security Logs */
+        @keyframes blink-box {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .blink-box {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background: var(--alert-red);
+            border-radius: 2px;
+            animation: blink-box 0.9s step-end infinite;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        .sec-shortcut {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background: var(--helix-blue);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 10px;
+            vertical-align: middle;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .sec-shortcut:hover {
+            background: var(--helix-dark);
+        }
+
+        /* Zeus popups */
+        .zeus-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(4,9,20,0.80);
+            backdrop-filter: blur(5px);
+            z-index: 6000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zeus-code-box {
+            background: #f8fafc;
+            border: 1px solid #94a3b8;
+            border-radius: 10px;
+            padding: 36px 40px;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        .zeus-close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #64748b;
+            font-weight: 300;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .zeus-close-btn:hover { color: #0f172a; }
+
+        /* Zeus result window */
+        .zeus-result-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(10,15,30,0.96);
+            backdrop-filter: blur(8px);
+            z-index: 7000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zeus-result-box {
+            background: #0d1424;
+            border: 1px solid #22d3ee;
+            border-radius: 10px;
+            padding: 40px 50px;
+            max-width: 700px;
+            width: 92%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .zeus-result-close {
+            position: absolute;
+            top: 12px; right: 18px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #94a3b8;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .zeus-result-close:hover { color: #fff; }
+
+        .zeus-drone-img {
+            width: 100%;
+            max-width: 320px;
+            border: 2px solid #22d3ee;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s, box-shadow 0.2s;
+            display: block;
+            margin-top: 20px;
+        }
+
+        .zeus-drone-img:hover {
+            opacity: 0.85;
+            box-shadow: 0 0 18px rgba(34,211,238,0.5);
+        }
+
+        /* Zeus drone fullscreen */
+        .zeus-img-fullscreen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.97);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .zeus-img-fullscreen img {
+            max-width: 88%;
+            max-height: 78vh;
+            border: 3px solid #22d3ee;
+            border-radius: 6px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+
+        .zeus-img-caption {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 14px;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .zeus-img-fs-close {
+            position: absolute;
+            top: 18px; right: 28px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.75;
+            transition: opacity 0.2s;
+        }
+
+        .zeus-img-fs-close:hover { opacity: 1; }
+
+        /* Alpha-779 Attachments */
+        .alpha-attachment {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 18px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #0284c7;
+            font-size: 0.88rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            user-select: none;
+        }
+
+        .alpha-attachment:hover {
+            background: #eef2f9;
+            border-color: #0055ff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="sidebar">
+        <div class="logo-area"><span class="nav-icon">🧬</span> HELIX DYNAMICS</div>
+        <div class="nav-item active" onclick="showPane('home')"><span class="nav-icon">🏠</span> Dashboard</div>
+        <div class="nav-item" onclick="showPane('logistica')"><span class="nav-icon">📦</span> Logística Global</div>
+        <div class="nav-item" onclick="showPane('genoma')"><span class="nav-icon">🔬</span> P&D Genoma</div>
+        <div class="nav-item" onclick="showPane('financeiro')"><span class="nav-icon">📈</span> Financeiro</div>
+        <div class="nav-item" onclick="showPane('seguranca')"><span class="nav-icon">🛡️</span> Segurança</div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <div><strong>SISTEMA:</strong> ONLINE // <strong>SERVIDOR:</strong> BRA-SP-01</div>
+            <div class="user-profile">
+                <div style="margin-right:10px; text-align:right;">
+                    <div>ADMINISTRADOR</div>
+                    <div style="font-size: 0.8rem; color: #888;">ID: 9982-X-ADMIN</div>
+                </div>
+                <span class="security-badge">NÍVEL 5</span>
+            </div>
+        </header>
+
+        <div id="pane-home" class="content-pane active-pane">
+            <h2>Visão Geral Operacional</h2>
+            <div class="grid-dashboard">
+                <div class="dash-card" onclick="showPane('logistica')">
+                    <div class="big-icon">📦</div>Logística<br><small>12.400 Remessas</small>
+                </div>
+                <div class="dash-card" onclick="showPane('genoma')">
+                    <div class="big-icon">🔬</div>P&D<br><small>48 Projetos Ativos</small>
+                </div>
+                <div class="dash-card" onclick="showPane('seguranca')">
+                    <div class="big-icon">🛡️</div>Segurança<br><small>Alerta Amarelo</small>
+                </div>
+            </div>
+            <br>
+            <div style="background: white; padding: 20px;">
+                <h3>Status do Sistema</h3>
+                <p>✅ Servidores América do Sul: <span style="color:green">Operacionais</span></p>
+                <p>✅ Firewall Perímetro Externo: <span style="color:green">Operacional</span></p>
+            </div>
+        </div>
+
+        <div id="pane-logistica" class="content-pane">
+            <h2>Logística e Supply Chain</h2>
+            <div class="search-bar-container">
+                <input type="text" id="logistics-input" placeholder="Insira Código de Rastreio">
+                <button class="btn-primary" onclick="searchLogistics()">RASTREAR</button>
+            </div>
+
+            <div id="search-result-area" class="hidden"></div>
+
+            <h3>Fluxo de Carga em Tempo Real</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>CÓDIGO</th>
+                        <th>ORIGEM</th>
+                        <th>DESTINO</th>
+                        <th>TIPO</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="logistics-table-body"></tbody>
+                <tfoot id="logistics-pagination"></tfoot>
+            </table>
+        </div>
+
+        <div id="pane-genoma" class="content-pane">
+            <h2>Pesquisa e Desenvolvimento</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>PROJETO</th>
+                        <th>RESPONSÁVEL</th>
+                        <th>OBJETO</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="cursor: pointer;" onclick="openOmega()">
+                        <td><strong>PROJETO *****</strong></td>
+                        <td>Dra. E. Vance</td>
+                        <td>Bio-Integração Sintética</td>
+                        <td><span class="tag tag-sec">RESTRICTED</span></td>
+                    </tr>
+                    <tr>
+                        <td>PROJETO QUIMERA</td>
+                        <td>Dr. V. Kruger</td>
+                        <td>Genética Híbrida</td>
+                        <td><span class="tag tag-sec">CLASSIFICADO</span></td>
+                    </tr>
+                    <tr>
+                        <td>Regeneração T-Cell</td>
+                        <td>Dra. A. Silva</td>
+                        <td>Oncologia</td>
+                        <td>Em Testes Clínicos</td>
+                    </tr>
+                    <tr>
+                        <td>PROJETO FÊNIX</td>
+                        <td>Dr. R. Okafor</td>
+                        <td>Regeneração Neural</td>
+                        <td>Em Execução</td>
+                    </tr>
+                    <tr>
+                        <td>PROJETO LEVIATÃ</td>
+                        <td>A definir</td>
+                        <td>Amplificação Cognitiva</td>
+                        <td>Em Planejamento</td>
+                    </tr>
+                    <tr>
+                        <td>Síntese Proteíca HX-9</td>
+                        <td>Dra. M. Tanaka</td>
+                        <td>Farmacologia Avançada</td>
+                        <td>Não Iniciado</td>
+                    </tr>
+                    <tr>
+                        <td>PROJETO BASILISCO</td>
+                        <td>Dr. F. Morrow</td>
+                        <td>Supressão Imunológica</td>
+                        <td><span class="tag tag-sec">CLASSIFICADO</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mapeamento Genômico NV-3</td>
+                        <td>Dra. C. Reyes</td>
+                        <td>Epidemiologia Urbana</td>
+                        <td>Em Execução</td>
+                    </tr>
+                    <tr>
+                        <td>PROJETO PANDORA</td>
+                        <td>A definir</td>
+                        <td>Modificação Comportamental</td>
+                        <td>Cancelado</td>
+                    </tr>
+                    <tr>
+                        <td>Estabilização Célula-Tronco</td>
+                        <td>Dr. H. Nakamura</td>
+                        <td>Medicina Regenerativa</td>
+                        <td>Em Testes Clínicos</td>
+                    </tr>
+                </tbody>
+                <tbody id="genoma-table-body"></tbody>
+                <tfoot id="genoma-pagination">
+                    <tr>
+                        <td colspan="4" class="pagination-row">Exibindo 1-10 de 840 registros | Próxima Página &gt;&gt;
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div id="pane-financeiro" class="content-pane">
+            <h2>Dados Financeiros</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>TRANS ID</th>
+                        <th>ENTIDADE</th>
+                        <th>VALOR (R$)</th>
+                        <th>TIPO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TXN-00441</td>
+                        <td>Arasaka Corporation</td>
+                        <td>R$ 8.750.000,00</td>
+                        <td>Contrato Corporativo</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00442</td>
+                        <td>NVPD – Polícia de Nova Vitória</td>
+                        <td>R$ 3.200.000,00</td>
+                        <td>Serviços de Segurança</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00443</td>
+                        <td>Arasaka Corporation</td>
+                        <td>R$ 1.480.000,00</td>
+                        <td>Licenciamento Tecnológico</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00444</td>
+                        <td>Jornal Nova Vitória Today</td>
+                        <td>R$ 125.000,00</td>
+                        <td>Publicidade Institucional</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00445</td>
+                        <td>Miltech S.A.</td>
+                        <td>R$ 6.900.000,00</td>
+                        <td>Fornecimento de Equipamentos</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00446</td>
+                        <td>Orbital Supply Co.</td>
+                        <td>R$ 410.000,00</td>
+                        <td>Logística e Transporte</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00447</td>
+                        <td>Prefeitura de Nova Vitória</td>
+                        <td>R$ 2.050.000,00</td>
+                        <td>Convênio Público</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00448</td>
+                        <td>Gazetilha Prime</td>
+                        <td>R$ 87.500,00</td>
+                        <td>Publicidade Institucional</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00449</td>
+                        <td>BioNexus Pharma</td>
+                        <td>R$ 9.300.000,00</td>
+                        <td>Parceria P&amp;D</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00450</td>
+                        <td>NVPD – Polícia de Nova Vitória</td>
+                        <td>R$ 540.000,00</td>
+                        <td>Consultoria Técnica</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00451</td>
+                        <td>Grupo Vantagem Holding</td>
+                        <td>R$ 5.600.000,00</td>
+                        <td>Investimento Estratégico</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00452</td>
+                        <td>Ark Systems Ltd.</td>
+                        <td>R$ 780.000,00</td>
+                        <td>Infraestrutura de TI</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00453</td>
+                        <td>ResearchVault Inc.</td>
+                        <td>R$ 320.000,00</td>
+                        <td>Licença de Software</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00454</td>
+                        <td>Arasaka Corporation</td>
+                        <td>R$ 10.000.000,00</td>
+                        <td>Aquisição Patrimonial</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00455</td>
+                        <td>Defesa Nacional – Ministério</td>
+                        <td>R$ 4.100.000,00</td>
+                        <td>Contrato Governamental</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00456</td>
+                        <td>NovaSat Telecom</td>
+                        <td>R$ 215.000,00</td>
+                        <td>Conectividade Operacional</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00457</td>
+                        <td>Grupo Vantagem Holding</td>
+                        <td>R$ 1.900.000,00</td>
+                        <td>Royalties</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00458</td>
+                        <td>Orbital Supply Co.</td>
+                        <td>R$ 67.000,00</td>
+                        <td>Manutenção de Frota</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00459</td>
+                        <td>Jornal Nova Vitória Today</td>
+                        <td>R$ 10.000,00</td>
+                        <td>Nota de Esclarec. Patrocinado</td>
+                    </tr>
+                    <tr>
+                        <td>TXN-00460</td>
+                        <td>Miltech S.A.</td>
+                        <td>R$ 3.750.000,00</td>
+                        <td>Armamentos – Contrato B</td>
+                    </tr>
+                </tbody>
+                <tbody id="fin-table-body"></tbody>
+                <tfoot id="fin-pagination">
+                    <tr>
+                        <td colspan="4" class="pagination-row">Exibindo 1-20 de 3.842 registros | Próxima Página
+                            &gt;&gt;</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div id="pane-seguranca" class="content-pane">
+            <h2>Logs de Segurança <span class="blink-box"></span><span class="sec-shortcut" onclick="openZeusCodePopup()" title="Acesso restrito">▶</span></h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:140px">ID</th>
+                        <th>EVENTO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SEC-2045-0081</td>
+                        <td>Tentativa de invasão cibernética ao servidor BRA-SP-01 detectada e bloqueada pelo firewall
+                            perimetral.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0082</td>
+                        <td>Acesso não autorizado ao Laboratório B-7 (Ala Restrita). Funcionário detido pela segurança
+                            interna.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0083</td>
+                        <td>Drone de entrega interceptado no perímetro externo da sede. Nenhuma carga suspeita
+                            identificada.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0084</td>
+                        <td>Jornal Gazetilha Prime publicou matéria crítica sobre práticas de contratação da Helix
+                            Dynamics. Departamento jurídico notificado.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0085</td>
+                        <td>Funcionário do setor de logística encontrado em estado de embriaguez na área de carga.
+                            Afastamento imediato.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0086</td>
+                        <td>Protocolos de confinamento ativados no Laboratório C-2 após rompimento de amôstra biológica.
+                            Nenhuma contaminação externa confirmada.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0087</td>
+                        <td>Vazamento de documento interno referente ao Projeto Quimera detectado em rede externa.
+                            Origem rastreada.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0088</td>
+                        <td>Veículo não identificado estacionado por 3h nas imediões da entrada sul da sede. NVPD
+                            acionado.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0089</td>
+                        <td>Tentativa de phishing direcionada a membros sênior do conselho detectada. 2 funcionários
+                            clícaram em link malicioso.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0090</td>
+                        <td>Manifestação de ativistas anti-corp no lobby principal. Segurança dispersou o grupo sem
+                            registo de violência.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0091</td>
+                        <td>Sinal de implante cibernético não cadastrado detectado no setor P&amp;D. Investigação em
+                            andamento.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0092</td>
+                        <td>Jornal Nova Vitória Today publicou editorial associando Helix Dynamics a irregularidades nos
+                            testes clínicos. Relatório de crise emitido.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0093</td>
+                        <td>Falha no sistema de câmeras do estacionamento subterrâneo por 47 minutos. Causa: sobrecarga
+                            elétrica.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0094</td>
+                        <td>Tentativa de subornô a guarda de segurança no acesso VIP registrada. Guarda reportou o
+                            incidente conforme protocolo.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0095</td>
+                        <td>Invasão física ao depósito de equipamentos (Bloco D). Dois itens de hardware de laboratório
+                            subtraídos.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0096</td>
+                        <td>Alerta de movimento anômalo no corredor restrito L-4 às 03h14. Câmeras confirmaram falso
+                            alarme causado por falha de sensor.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0097</td>
+                        <td>Ex-funcionário demitido tentou acessar o sistema interno com credenciais antigas. Acesso
+                            negado automaticamente.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0098</td>
+                        <td>Incidente com netrunner contratado: acesso indevido a arquivos confidenciais além do escopo
+                            autorizado.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0099</td>
+                        <td>Inversão de dados em 3 registros de cobaia no sistema interno. Suspeita de manipulação
+                            intencional. Auditoria aberta.</td>
+                    </tr>
+                    <tr>
+                        <td>SEC-2045-0100</td>
+                        <td>Arasaka Security notificou possível operação de inteligência rival nas imediões da sede.
+                            Status: monitoramento ativo.</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2" class="pagination-row">Exibindo 1-20 de 5.200 registros | Próxima Página
+                            &gt;&gt;</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- OMEGA PROJECT OVERLAY -->
+    <div id="omega-overlay" class="omega-overlay">
+        <div class="omega-modal">
+            <span class="omega-close" onclick="closeOmega()">×</span>
+
+            <div class="omega-sidebar">
+                <div class="omega-holo" style="text-align:center;">🧬</div>
+                <div class="omega-sidebar-item">
+                    <strong>Subject Database</strong>
+                    <span>58 Entries</span>
+                </div>
+                <div class="omega-sidebar-item">
+                    <strong>Clinical Status</strong>
+                    <ul class="omega-status-list">
+                        <li><span>Deceased</span> <span>34</span></li>
+                        <li><span>Critical</span> <span>12</span></li>
+                        <li><span>Missing</span> <span class="redacted" style="min-width: 20px;">██</span></li>
+                    </ul>
+                </div>
+
+
+                <div class="omega-logo-area">
+                    <strong>HELIX DYNAMICS</strong><br>
+                    Internal Network Auth<br>
+                    Encrypted Protocol
+                </div>
+            </div>
+
+            <div class="omega-content">
+                <div class="omega-header">
+                    <span>HELIX DYNAMICS // DOCUMENT VIEWER</span>
+                    <span class="omega-top-secret-badge">TOP SECRET</span>
+                </div>
+
+                <div class="omega-text">
+                    <p
+                        style="text-transform: uppercase; font-weight: 600; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 20px;">
+                        Relatório Parcial – Programa de Pesquisa Genética Avançada</p>
+
+                    <p><strong>Núcleo Operacional:</strong> Nova Vitória<br>
+                        <strong>Status de Segurança:</strong> Nível <span class="redacted">██</span>
+                    </p>
+
+                    <p>Os testes clínicos realizados no Complexo <span class="redacted">██-VX</span> em Nova Vitória
+                        demonstraram compatibilidade inicial com a sequência genética sintética <span class="redacted"
+                            title="Classified Data">███████████</span>. Entretanto, a instabilidade celular persistente
+                        resultou em eventos adversos críticos.</p>
+
+                    <p>Dos 58 candidatos submetidos à Fase III, <span class="redacted">██</span> apresentaram colapso
+                        metabólico irreversível nas primeiras 72 horas. A taxa de sobrevivência atual é classificada
+                        como <span class="redacted" title="Classified Data">███████</span>.</p>
+
+                    <p>Registros de óbitos foram redirecionados para o protocolo administrativo <span
+                            class="redacted">██-C</span>, oficialmente descritos como <span class="redacted"
+                            title="Classified Data">███████████</span>.</p>
+
+                    <p>A continuidade do Projeto <span class="redacted" title="Classified Data">███████████</span> foi
+                        aprovada pelo Conselho Diretor, apesar das recomendações contrárias do Comitê de Bioética
+                        (arquivo anexo: <strong style="color: #dc2626;">ACESSO NEGADO</strong>).</p>
+
+                    <p>Monitoramento da população de Nova Vitória intensificado. Qualquer vazamento deverá ser tratado
+                        conforme diretriz interna de contenção <span class="redacted">███████</span>.</p>
+                </div>
+
+                <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:40px; align-items:center;">
+                    <div class="omega-attachment" onclick="openAttachment()">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z" />
+                        </svg>
+                        ABRIR ANEXO CLÍNICO (cobaias.png)
+                    </div>
+                    <div class="omega-attachment" onclick="openHackPopup()" style="border-color:#94a3b8;">
+                        <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#0284c7;margin-right:10px;">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" />
+                        </svg>
+                        COPIAR DADOS DO PROJETO
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HACK SECURITY POPUP -->
+    <div id="hack-overlay"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(4,9,20,0.75); backdrop-filter:blur(4px); z-index:5000; align-items:center; justify-content:center;">
+        <!-- PHASE 1: Aviso de Segurança -->
+        <div id="hack-phase1"
+            style="background:#f8fafc; border:2px solid #ef4444; border-radius:10px; padding:36px 40px; max-width:440px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.5); text-align:center; position:relative;">
+            <span onclick="closeHackPopup()" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer; color:#64748b; font-weight:300; line-height:1; transition:color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">×</span>
+            <div style="font-size:2.5rem; margin-bottom:10px;">🛡️</div>
+            <div style="font-weight:800; font-size:1.1rem; color:#991b1b; letter-spacing:0.5px; margin-bottom:6px;">
+                HELIX DYNAMICS SECURITY</div>
+            <div style="font-size:0.78rem; color:#64748b; margin-bottom:20px; font-family:monospace;">SHIELD v4.2 //
+                Proteção Ativa</div>
+            <div
+                style="background:#fef2f2; border-left:4px solid #ef4444; padding:14px 16px; border-radius:4px; font-size:0.9rem; color:#1e293b; text-align:left; margin-bottom:24px; line-height:1.6;">
+                ⚠️ <strong>Atenção!</strong><br>
+                Este arquivo está protegido pelos sistemas de segurança da <strong>Helix Dynamics</strong>. O acesso não
+                autorizado é monitorado e registrado. Toda tentativa de cópia é rastreada em tempo real.
+            </div>
+            <button onclick="startHack()"
+                style="background:#991b1b; color:#fff; border:none; padding:12px 32px; border-radius:6px; font-size:0.95rem; font-weight:700; cursor:pointer; letter-spacing:0.5px; width:100%; transition:background 0.2s;"
+                onmouseover="this.style.background='#7f1d1d'" onmouseout="this.style.background='#991b1b'">💀
+                HACKEAR</button>
+        </div>
+        <!-- PHASE 2: Hacking Animation -->
+        <div id="hack-phase2"
+            style="display:none; background:#0a0f1e; border:1px solid #1e3a5f; border-radius:10px; padding:28px 32px; max-width:540px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.7);">
+            <div
+                style="font-size:0.75rem; color:#22d3ee; font-family:monospace; margin-bottom:14px; letter-spacing:1px;">
+                HELIX_CRACK.EXE // INICIANDO PROTOCOLO...</div>
+            <div id="hack-stream"
+                style="font-family:monospace; font-size:0.7rem; color:#4ade80; height:160px; overflow:hidden; background:#050d14; border-radius:4px; padding:10px; margin-bottom:16px; line-height:1.4; word-break:break-all;">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span id="hack-step-label"
+                    style="font-size:0.75rem; color:#94a3b8; font-family:monospace;">Iniciando...</span>
+                <span id="hack-pct"
+                    style="font-size:0.8rem; color:#22d3ee; font-weight:700; font-family:monospace;">0%</span>
+            </div>
+            <div style="background:#1e3a5f; border-radius:6px; height:12px; overflow:hidden; margin-bottom:20px;">
+                <div id="hack-bar"
+                    style="height:100%; width:0%; background:linear-gradient(90deg,#0ea5e9,#6366f1); border-radius:6px; transition:width 0.3s ease;">
+                </div>
+            </div>
+            <div id="hack-done-msg"
+                style="display:none; text-align:center; font-family:monospace; color:#4ade80; font-size:1rem; font-weight:700; margin-bottom:16px; letter-spacing:0.5px;">
+                ✅ Hackeamento concluído. Informações copiadas no data shard.</div>
+            <div id="hack-ok-btn" style="display:none; text-align:center;">
+                <button onclick="closeHackPopup()"
+                    style="background:#0ea5e9; color:#fff; border:none; padding:10px 40px; border-radius:6px; font-size:0.95rem; font-weight:700; cursor:pointer;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ATTACHMENT VIEWER -->
+    <div id="attachment-viewer">
+        <span id="attachment-viewer-close" onclick="closeAttachment()">×</span>
+        <img src="cobaias.png" alt="Anexo Clínico">
+    </div>
+
+    <!-- ZEUS CODE POPUP -->
+    <div id="zeus-code-overlay" class="zeus-overlay">
+        <div class="zeus-code-box">
+            <span class="zeus-close-btn" onclick="closeZeusCodePopup()">×</span>
+            <div style="font-size:1.8rem; margin-bottom:10px;">🔐</div>
+            <div style="font-weight:800; font-size:1rem; color:#002266; letter-spacing:0.5px; margin-bottom:6px;">ACESSO RESTRITO</div>
+            <div style="font-size:0.78rem; color:#64748b; margin-bottom:22px; font-family:monospace;">HELIX // Nível 5 Auth</div>
+            <input type="password" id="zeus-code-input" placeholder="Insira o código de acesso"
+                style="width:100%; padding:10px; border:1px solid #94a3b8; border-radius:6px; font-size:0.95rem; text-align:center; box-sizing:border-box; margin-bottom:14px;"
+                onkeydown="if(event.key==='Enter') submitZeusCode()">
+            <div id="zeus-code-error" style="display:none; color:#dc2626; font-size:0.8rem; margin-bottom:10px;">⚠️ Código inválido.</div>
+            <button onclick="submitZeusCode()"
+                style="background:#002266; color:#fff; border:none; padding:10px 30px; border-radius:6px; font-size:0.9rem; font-weight:700; cursor:pointer; width:100%; transition:background 0.2s;"
+                onmouseover="this.style.background='#0055ff'" onmouseout="this.style.background='#002266'">CONFIRMAR</button>
+        </div>
+    </div>
+
+    <!-- ZEUS RESULT WINDOW -->
+    <div id="zeus-result-overlay" class="zeus-result-overlay">
+        <div class="zeus-result-box">
+            <span class="zeus-result-close" onclick="closeZeusResult()">×</span>
+            <div style="font-size:0.7rem; color:#22d3ee; font-family:monospace; letter-spacing:1.5px; margin-bottom:16px;">HELIX_SEC // INTEL CLASSIFICADA // ACESSO AUTORIZADO</div>
+            <div style="font-weight:700; font-size:1.1rem; color:#f1f5f9; margin-bottom:18px; line-height:1.6;">Protesto em frente à sede, liderado por terrorista armado.</div>
+            <div style="display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap;">
+                <div style="flex:1; min-width:220px;">
+                    <div style="font-size:0.75rem; color:#94a3b8; margin-bottom:8px; font-family:monospace; text-transform:uppercase; letter-spacing:0.5px;">Relatório de Inteligência</div>
+                    <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.7;">
+                        Monitoramento via drone de segurança registrou movimentação hostil em frente à sede da Helix Dynamics. Líder identificado como Brennon Funk. Protocolo de contenção ativado.
+                    </div>
+                    <div style="margin-top:14px; font-size:0.78rem; color:#475569; font-family:monospace;">DATA: 2045-04-22 // STATUS: CONFIDENCIAL</div>
+                </div>
+                <div style="flex-shrink:0; text-align:center;">
+                    <img src="zeus.png" alt="Imagem de drone" class="zeus-drone-img" onclick="openZeusDroneFullscreen()" title="Clique para ampliar">
+                    <div style="font-size:0.72rem; color:#475569; margin-top:8px; font-style:italic;">Clique para ampliar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ZEUS DRONE FULLSCREEN -->
+    <div id="zeus-img-fullscreen" class="zeus-img-fullscreen">
+        <span class="zeus-img-fs-close" onclick="closeZeusDroneFullscreen()">×</span>
+        <img src="zeus.png" alt="Imagem adquirida através de drones de segurança">
+        <div class="zeus-img-caption">Imagem adquirida através de drones de segurança</div>
+    </div>
+
+    <script>
+        // === 1. NAVEGAÇÃO ===
+        function showPane(paneId) {
+            document.querySelectorAll('.content-pane').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('pane-' + paneId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        // === 2. GERADOR DE DADOS E PAGINAÇÃO ===
+        function generateRandomData(tableId, pagId, columns, rows = 30, totalRecords = 5000) {
+            const tbody = document.getElementById(tableId);
+            const tfoot = document.getElementById(pagId);
+            if (!tbody) return;
+
+            const cities = ['São Paulo', 'Genebra', 'Tóquio', 'Nova Vitória', 'Londres'];
+            const statusList = ['Em Trânsito', 'Entregue', 'Processando'];
+
+            for (let i = 0; i < rows; i++) {
+                let tr = document.createElement('tr');
+                let html = '';
+                const id = 'HLX-' + Math.floor(Math.random() * 9000 + 1000);
+
+                if (tableId === 'logistics-table-body') {
+                    html = `<td>${id}</td><td>${cities[Math.floor(Math.random() * cities.length)]}</td><td>${cities[Math.floor(Math.random() * cities.length)]}</td><td>Suprimentos</td><td>${statusList[Math.floor(Math.random() * statusList.length)]}</td>`;
+                } else {
+                    html = `<td>DADO_${Math.random().toString(36).substr(2, 5).toUpperCase()}</td><td>---</td><td>---</td>`;
+                }
+                tr.innerHTML = html;
+                tbody.appendChild(tr);
+            }
+
+            // Adiciona a "Paginação Infinita"
+            if (tfoot) {
+                tfoot.innerHTML = `
+                    <tr>
+                        <td colspan="${columns}" class="pagination-row">
+                            Exibindo 1-${rows} de ${totalRecords.toLocaleString('pt-BR')} registros | Próxima Página >>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            generateRandomData('logistics-table-body', 'logistics-pagination', 5, 20, 12400);
+        });
+
+        // === 3. A CARGA (ALPHA-779) ===
+        function searchLogistics() {
+            const input = document.getElementById('logistics-input').value.toUpperCase().trim();
+            const resultArea = document.getElementById('search-result-area');
+
+            if (input === '') return;
+            resultArea.style.display = 'block';
+
+            if (input === 'ALPHA-779' || input === 'ALPHA779') {
+                resultArea.innerHTML = `
+                    <div class="secret-result">
+                        <h3 style="color:var(--helix-blue); margin-top:0;">📦 REMESSA ESPECIAL: ${input}</h3>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                            <div>
+                                <strong>STATUS:</strong> <span style="color:orange; font-weight:bold;">AGUARDANDO COLETA (24/4)</span><br>
+                                <strong>ORIGEM:</strong> HELIX DYNAMICS - SEDE<br>
+                                <strong>DESTINO INTERMEDIÁRIO:</strong> ESTAÇÃO DE TREM DE NOVA VITÓRIA<br>
+                                <strong>DESTINO FINAL:</strong> LAB. PESQUISA AVANÇADA - ZONA AMAZÔNICA
+                            </div>
+                            <div>
+                                <strong>PESO BRUTO:</strong> 415 KG<br>
+                                <strong>DIMENSÕES:</strong> 2,5 m x 1,2 m<br>
+                                <strong>VEÍCULO:</strong> GOLIATH-7 AUTONOMOUS HAULER (Mil-Spec)<br>
+                                <strong>PLACA/ID:</strong> CORP-99-X<br>
+                                <strong>CLASSE:</strong> <span class="tag tag-sec">RESTRICTED</span>
+                            </div>
+                        </div>
+                        <br>
+                        <div style="background:#fff; padding:10px; border:1px dashed #ccc;">
+                            <strong>LOGÍSTICA DE TRANSPORTE:</strong><br>
+                            1. Coleta na sede da Helix Dynamics via caminhão autônomo blindado Goliath-7<br>
+                            2. Transferência para trem da Helix Dynamics<br>
+                            3. Transporte da carga até o destino final<br>
+                            <em>AVISO: O caminhão possui protocolo de defesa automatizado.</em>
+                        </div>
+                        <br>
+                        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+                            <div class="alpha-attachment" onclick="openAlphaViewer('helix_caminhao.png', 'Caminhão Goliath-7')">
+                                <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px; fill:#0284c7; flex-shrink:0;"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                                Caminhão Goliath-7
+                            </div>
+                            <div class="alpha-attachment" onclick="openAlphaViewer('carga_alpha_779.png', 'Carga Alpha-779')">
+                                <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px; fill:#0284c7; flex-shrink:0;"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                                Carga Alpha-779
+                            </div>
+                            <div class="alpha-attachment" onclick="copyRotaGoliath()" title="Copiar Rota Goliath">
+                                <svg viewBox="0 0 24 24" width="20" height="20" style="margin-right:8px; fill:#0284c7; flex-shrink:0;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+                                Rota Goliath
+                            </div>
+                        </div>
+                    </div>
+                    <div id="alpha-viewer-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.95); z-index:3000; align-items:center; justify-content:center; backdrop-filter:blur(10px);">
+                        <span onclick="closeAlphaViewer()" style="position:absolute; top:20px; right:30px; color:#fff; font-size:36px; cursor:pointer; opacity:0.7; font-family:sans-serif; transition:0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">×</span>
+                        <img id="alpha-viewer-img" src="" alt="" style="max-width:90%; max-height:90%; border:4px solid #fff; border-radius:4px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);">
+                    </div>
+                    <div id="rota-popup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#f8fafc; color:#1e293b; padding:36px 44px; border-radius:12px; font-size:0.95rem; z-index:4000; box-shadow:0 20px 60px rgba(0,0,0,0.4); min-width:340px; border:1px solid #cbd5e1;">
+                        <div style="font-weight:700; font-size:1rem; color:#002266; margin-bottom:18px; letter-spacing:0.5px;">🗺️ PROCESSANDO ROTA GOLIATH</div>
+                        <div id="rota-status-text" style="font-size:0.82rem; color:#64748b; margin-bottom:10px; font-family:monospace;">Iniciando protocolo de cópia...</div>
+                        <div style="background:#e2e8f0; border-radius:6px; height:14px; overflow:hidden; margin-bottom:8px;">
+                            <div id="rota-progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg,#0055ff,#0284c7); border-radius:6px; transition:width 0.25s ease;"></div>
+                        </div>
+                        <div id="rota-percent" style="text-align:right; font-size:0.8rem; color:#0055ff; font-weight:700; margin-bottom:16px;">0%</div>
+                        <div id="rota-done-msg" style="display:none; text-align:center; font-weight:700; color:#002266; font-size:1.05rem; margin-bottom:18px;">✅ Rota copiada.</div>
+                        <div id="rota-ok-btn" style="display:none; text-align:center;">
+                            <button onclick="closeRotaPopup()" style="background:#002266; color:#fff; border:none; padding:10px 36px; border-radius:6px; font-size:0.95rem; font-weight:700; cursor:pointer; letter-spacing:0.5px;">OK</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultArea.innerHTML = `
+                    <div style="padding: 15px; background: #ffebeb; color: #d00; border: 1px solid #d00;">
+                        ❌ ERRO: CÓDIGO DE RASTREIO [${input}] NÃO ENCONTRADO NA BASE DE DADOS GLOBAL.
+                    </div>
+                `;
+            }
+        }
+
+        // === 4. PROJETO OMEGA ===
+        function openOmega() {
+            document.getElementById('omega-overlay').style.display = 'flex';
+        }
+
+        function closeOmega() {
+            document.getElementById('omega-overlay').style.display = 'none';
+        }
+
+        function openAttachment() {
+            document.getElementById('attachment-viewer').style.display = 'flex';
+        }
+
+        function closeAttachment() {
+            document.getElementById('attachment-viewer').style.display = 'none';
+        }
+
+        // === 5. ALPHA-779 VIEWER & ROTA ===
+        function openAlphaViewer(src, alt) {
+            const overlay = document.getElementById('alpha-viewer-overlay');
+            if (!overlay) return;
+            document.getElementById('alpha-viewer-img').src = src;
+            document.getElementById('alpha-viewer-img').alt = alt;
+            overlay.style.display = 'flex';
+        }
+
+        function closeAlphaViewer() {
+            const overlay = document.getElementById('alpha-viewer-overlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        function copyRotaGoliath() {
+            const popup = document.getElementById('rota-popup');
+            if (!popup) return;
+            // Reset state
+            document.getElementById('rota-progress-bar').style.width = '0%';
+            document.getElementById('rota-percent').textContent = '0%';
+            document.getElementById('rota-status-text').textContent = 'Iniciando protocolo de cópia...';
+            document.getElementById('rota-done-msg').style.display = 'none';
+            document.getElementById('rota-ok-btn').style.display = 'none';
+            popup.style.display = 'block';
+
+            const steps = [
+                { pct: 15, label: 'Autenticando credenciais de acesso...' },
+                { pct: 32, label: 'Conectando ao servidor de rotas...' },
+                { pct: 51, label: 'Carregando dados do Goliath-7...' },
+                { pct: 68, label: 'Criptografando pacote de rota...' },
+                { pct: 84, label: 'Transferindo para área segura...' },
+                { pct: 100, label: 'Finalizando...' }
+            ];
+            let i = 0;
+            function runStep() {
+                if (i >= steps.length) {
+                    document.getElementById('rota-done-msg').style.display = 'block';
+                    document.getElementById('rota-ok-btn').style.display = 'block';
+                    return;
+                }
+                const s = steps[i++];
+                document.getElementById('rota-progress-bar').style.width = s.pct + '%';
+                document.getElementById('rota-percent').textContent = s.pct + '%';
+                document.getElementById('rota-status-text').textContent = s.label;
+                setTimeout(runStep, 520);
+            }
+            setTimeout(runStep, 300);
+        }
+
+        function closeRotaPopup() {
+            document.getElementById('rota-popup').style.display = 'none';
+        }
+
+        // === 6. HACK POPUP (Projeto Ômega) ===
+        let hackStreamInterval = null;
+
+        function openHackPopup() {
+            document.getElementById('hack-phase1').style.display = 'block';
+            document.getElementById('hack-phase2').style.display = 'none';
+            document.getElementById('hack-overlay').style.display = 'flex';
+        }
+
+        function startHack() {
+            document.getElementById('hack-phase1').style.display = 'none';
+            document.getElementById('hack-phase2').style.display = 'block';
+            document.getElementById('hack-bar').style.width = '0%';
+            document.getElementById('hack-pct').textContent = '0%';
+            document.getElementById('hack-step-label').textContent = 'Iniciando...';
+            document.getElementById('hack-done-msg').style.display = 'none';
+            document.getElementById('hack-ok-btn').style.display = 'none';
+            document.getElementById('hack-stream').textContent = '';
+
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&!?<>/\\|{}[]^~';
+            const streamEl = document.getElementById('hack-stream');
+
+            // Stream de caracteres animado
+            hackStreamInterval = setInterval(() => {
+                const chunk = Array.from({ length: 60 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+                streamEl.textContent += chunk + '\n';
+                // Scroll automático para baixo
+                streamEl.scrollTop = streamEl.scrollHeight;
+            }, 80);
+
+            const steps = [
+                { pct: 10, label: 'Bypass de firewall de perímetro...' },
+                { pct: 25, label: 'Quebrando criptografia AES-1024...' },
+                { pct: 42, label: 'Acessando banco de dados do Projeto Ômega...' },
+                { pct: 60, label: 'Extraindo registros classificados...' },
+                { pct: 75, label: 'Ofuscando rastreamento...' },
+                { pct: 90, label: 'Comprimindo pacote de dados...' },
+                { pct: 100, label: 'Transferência concluída.' }
+            ];
+            let i = 0;
+            function hackStep() {
+                if (i >= steps.length) {
+                    clearInterval(hackStreamInterval);
+                    document.getElementById('hack-done-msg').style.display = 'block';
+                    document.getElementById('hack-ok-btn').style.display = 'block';
+                    return;
+                }
+                const s = steps[i++];
+                document.getElementById('hack-bar').style.width = s.pct + '%';
+                document.getElementById('hack-pct').textContent = s.pct + '%';
+                document.getElementById('hack-step-label').textContent = s.label;
+                setTimeout(hackStep, 600);
+            }
+            setTimeout(hackStep, 400);
+        }
+
+        function closeHackPopup() {
+            clearInterval(hackStreamInterval);
+            document.getElementById('hack-overlay').style.display = 'none';
+        }
+
+        // === 7. ZEUS SECURITY CODE ===
+        function openZeusCodePopup() {
+            const input = document.getElementById('zeus-code-input');
+            if (input) { input.value = ''; }
+            document.getElementById('zeus-code-error').style.display = 'none';
+            document.getElementById('zeus-code-overlay').style.display = 'flex';
+        }
+
+        function closeZeusCodePopup() {
+            document.getElementById('zeus-code-overlay').style.display = 'none';
+        }
+
+        function submitZeusCode() {
+            const val = document.getElementById('zeus-code-input').value;
+            if (val === 'zeus') {
+                closeZeusCodePopup();
+                openZeusResult();
+            } else {
+                document.getElementById('zeus-code-error').style.display = 'block';
+            }
+        }
+
+        function openZeusResult() {
+            document.getElementById('zeus-result-overlay').style.display = 'flex';
+        }
+
+        function closeZeusResult() {
+            document.getElementById('zeus-result-overlay').style.display = 'none';
+        }
+
+        function openZeusDroneFullscreen() {
+            document.getElementById('zeus-img-fullscreen').style.display = 'flex';
+        }
+
+        function closeZeusDroneFullscreen() {
+            document.getElementById('zeus-img-fullscreen').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>
