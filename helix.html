@@ -5,722 +5,1097 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HELIX DYNAMICS // GLOBAL INTRANET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* === ESTÉTICA CORPORATIVA CLEAN === */
+        /* ============================================
+           HELIX DYNAMICS // CYBERPUNK GENETIC SYSTEM
+           ============================================ */
         :root {
-            --helix-blue: #0055ff;
-            --helix-dark: #002266;
-            --helix-light: #eef2f9;
-            --text-grey: #444;
-            --alert-red: #d90000;
+            --neon-cyan: #00f5ff;
+            --neon-green: #39ff14;
+            --neon-magenta: #ff2d78;
+            --neon-blue: #4d9fff;
+            --bg-deep: #020810;
+            --bg-panel: rgba(5, 20, 40, 0.85);
+            --bg-card: rgba(8, 25, 50, 0.7);
+            --border-glow: rgba(0, 245, 255, 0.3);
+            --border-dim: rgba(0, 245, 255, 0.12);
+            --text-primary: #c8e8ff;
+            --text-secondary: #5a8aaa;
+            --text-accent: #00f5ff;
+            --alert-red: #ff2d4a;
+            --alert-yellow: #ffd700;
+            --helix-blue: #00f5ff;
+            --helix-dark: #020810;
+            --helix-light: rgba(0,245,255,0.08);
+            --text-grey: #5a8aaa;
         }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px var(--neon-cyan), 0 0 20px rgba(0,245,255,0.2); }
+            50% { box-shadow: 0 0 16px var(--neon-cyan), 0 0 40px rgba(0,245,255,0.4); }
+        }
+        @keyframes blink-box {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        @keyframes dna-run {
+            0%   { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        @keyframes text-flicker {
+            0%, 95%, 100% { opacity: 1; }
+            96% { opacity: 0.6; }
+            98% { opacity: 0.9; }
+        }
+        @keyframes border-pulse {
+            0%, 100% { border-color: rgba(0,245,255,0.25); }
+            50% { border-color: rgba(0,245,255,0.7); }
+        }
+        @keyframes data-flow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 60px; }
+        }
+        @keyframes fade-in-up {
+            from { opacity:0; transform: translateY(12px); }
+            to { opacity:1; transform: translateY(0); }
+        }
+        @keyframes helix-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes status-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #dadde6;
-            color: var(--text-grey);
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(0,80,180,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,200,150,0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #020810 0%, #050f1e 100%);
+            color: var(--text-primary);
             height: 100vh;
             display: flex;
             overflow: hidden;
+            position: relative;
         }
 
-        /* Sidebar */
+        /* Global scanline overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(transparent, rgba(0,245,255,0.06), transparent);
+            z-index: 9999;
+            pointer-events: none;
+            animation: scanline 6s linear infinite;
+        }
+
+        /* CRT grid texture */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.08) 2px,
+                rgba(0,0,0,0.08) 4px
+            );
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* ── SIDEBAR ── */
         #sidebar {
-            width: 250px;
-            background: white;
+            width: 260px;
+            background: linear-gradient(180deg, #030d1a 0%, #040f20 100%);
             display: flex;
             flex-direction: column;
-            border-right: 1px solid #ccc;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--border-glow);
+            box-shadow: 4px 0 30px rgba(0,245,255,0.06);
             z-index: 10;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* DNA animated SVG container */
+        #sidebar .dna-bg {
+            position: absolute;
+            right: -10px;
+            top: 100px;
+            width: 80px;
+            bottom: 0;
+            overflow: hidden;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        #sidebar .dna-bg svg {
+            animation: dna-run 8s linear infinite;
         }
 
         .logo-area {
-            height: 80px;
-            background: var(--helix-dark);
-            color: white;
+            height: 90px;
+            background: linear-gradient(135deg, #020d1e 0%, #041428 100%);
+            border-bottom: 1px solid var(--border-glow);
+            color: var(--neon-cyan);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            position: relative;
+            animation: text-flicker 8s ease-in-out infinite;
+        }
+        .logo-area .logo-sub {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+        .logo-area::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 10%; right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+        }
+
+        .nav-section-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            padding: 16px 20px 6px;
+            text-transform: uppercase;
+            opacity: 0.6;
         }
 
         .nav-item {
-            padding: 15px 20px;
+            padding: 13px 20px;
             cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-            transition: 0.2s;
+            border-bottom: 1px solid rgba(0,245,255,0.05);
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            position: relative;
+            text-transform: uppercase;
         }
-
         .nav-item:hover,
         .nav-item.active {
-            background-color: var(--helix-light);
-            color: var(--helix-blue);
-            border-left: 4px solid var(--helix-blue);
-            font-weight: bold;
+            background: linear-gradient(90deg, rgba(0,245,255,0.08) 0%, transparent 100%);
+            color: var(--neon-cyan);
+            border-left: 2px solid var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0,245,255,0.5);
         }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            right: 16px;
+            top: 50%; transform: translateY(-50%);
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            opacity: 0;
+            transition: opacity 0.2s;
+            box-shadow: 0 0 6px var(--neon-cyan);
+        }
+        .nav-item.active::after { opacity: 1; }
 
         .nav-icon {
-            margin-right: 10px;
-            width: 20px;
+            margin-right: 12px;
+            width: 22px;
             text-align: center;
+            font-size: 1rem;
         }
 
-        /* Conteúdo */
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-dim);
+        }
+        .sidebar-status {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .sidebar-status .online-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            margin-right: 5px;
+            vertical-align: middle;
+            animation: status-pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 6px var(--neon-green);
+        }
+
+        /* ── MAIN CONTENT ── */
         #main-content {
             flex-grow: 1;
-            background: #f4f6f9;
+            background: transparent;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         header {
-            background: white;
-            height: 60px;
-            border-bottom: 1px solid #ddd;
+            background: linear-gradient(90deg, rgba(4,14,28,0.95) 0%, rgba(3,10,22,0.98) 100%);
+            height: 56px;
+            border-bottom: 1px solid var(--border-glow);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 30px;
+            padding: 0 28px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+            position: relative;
         }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--neon-cyan) 50%, transparent 100%);
+            opacity: 0.3;
+        }
+        .header-left {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+        .header-left strong { color: var(--neon-cyan); }
 
         .user-profile {
             display: flex;
             align-items: center;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            font-family: 'Share Tech Mono', monospace;
         }
+        .user-name { color: var(--text-primary); font-size: 0.8rem; letter-spacing: 1px; }
+        .user-id { font-size: 0.65rem; color: var(--text-secondary); }
 
         .security-badge {
-            background: var(--alert-red);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            margin-left: 10px;
+            background: linear-gradient(135deg, #8b0000, #cc0000);
+            color: #ffcccc;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.65rem;
+            margin-left: 12px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            border: 1px solid rgba(255,45,74,0.5);
+            animation: pulse-glow 3s ease-in-out infinite;
+            box-shadow: 0 0 8px rgba(255,45,74,0.3);
+            text-shadow: 0 0 6px rgba(255,180,180,0.5);
         }
 
         .content-pane {
-            padding: 30px;
+            padding: 28px 30px;
             overflow-y: auto;
-            height: calc(100vh - 60px);
+            height: calc(100vh - 56px);
             display: none;
+            animation: fade-in-up 0.3s ease;
         }
+        .content-pane.active-pane { display: block; }
 
-        .content-pane.active-pane {
-            display: block;
-        }
+        /* Scrollbar */
+        .content-pane::-webkit-scrollbar { width: 4px; }
+        .content-pane::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        .content-pane::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.3); border-radius: 2px; }
 
         h2 {
-            color: var(--helix-dark);
-            border-bottom: 2px solid var(--helix-blue);
+            color: var(--neon-cyan);
+            border-bottom: 1px solid var(--border-glow);
             padding-bottom: 10px;
             margin-top: 0;
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0,245,255,0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-
-        /* Tabelas e Paginação */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        h2::before {
+            content: '//';
+            color: var(--text-secondary);
+            font-family: 'Share Tech Mono', monospace;
             font-size: 0.85rem;
         }
 
+        h3 {
+            color: var(--text-accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 12px 0;
+        }
+
+        /* ── TABLES ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            font-size: 0.82rem;
+            border-radius: 6px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
         .data-table th,
         .data-table td {
-            padding: 12px;
+            padding: 11px 14px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(0,245,255,0.05);
         }
-
         .data-table th {
-            background: var(--helix-light);
-            color: var(--helix-dark);
+            background: rgba(0,245,255,0.06);
+            color: var(--neon-cyan);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
             position: sticky;
             top: 0;
+            z-index: 1;
+            border-bottom: 1px solid var(--border-glow);
         }
-
-        .data-table tr:hover {
-            background: #fafafa;
+        .data-table td { color: var(--text-primary); font-family: 'Rajdhani', sans-serif; font-size: 0.88rem; }
+        .data-table tr:hover td {
+            background: rgba(0,245,255,0.04);
+            color: #e8f8ff;
         }
+        .data-table tr { transition: background 0.15s; }
 
-        .pagination-row {
+        .pagination-row td {
             text-align: center;
-            color: var(--helix-blue);
+            color: var(--text-secondary) !important;
             font-weight: bold;
             cursor: pointer;
-            background: #fdfdfd;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem !important;
+            letter-spacing: 1px;
+            padding: 10px !important;
+            background: rgba(0,0,0,0.2) !important;
         }
+        .pagination-row:hover td { color: var(--neon-cyan) !important; background: rgba(0,245,255,0.04) !important; }
 
-        .pagination-row:hover {
-            background: #eef2f9;
-        }
-
-        /* Busca */
+        /* ── SEARCH BAR ── */
         .search-bar-container {
-            background: white;
-            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            padding: 16px 20px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
             display: flex;
-            gap: 10px;
+            gap: 12px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+            animation: border-pulse 4s ease-in-out infinite;
         }
-
-        input[type="text"] {
+        input[type="text"], input[type="password"] {
             flex-grow: 1;
-            padding: 10px;
-            border: 1px solid #ccc;
+            padding: 10px 14px;
+            background: rgba(0,10,25,0.8);
+            border: 1px solid var(--border-glow);
             border-radius: 4px;
+            color: var(--neon-cyan);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0,245,255,0.2), inset 0 0 8px rgba(0,245,255,0.05);
+        }
+        input::placeholder { color: var(--text-secondary); opacity: 0.6; }
 
         button.btn-primary {
-            background: var(--helix-blue);
-            color: white;
-            border: none;
-            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(0,245,255,0.05));
+            color: var(--neon-cyan);
+            border: 1px solid var(--border-glow);
+            padding: 10px 24px;
             border-radius: 4px;
             cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.2s;
         }
-
         button.btn-primary:hover {
-            background: var(--helix-dark);
+            background: rgba(0,245,255,0.18);
+            box-shadow: 0 0 15px rgba(0,245,255,0.25);
+            text-shadow: 0 0 8px rgba(0,245,255,0.6);
         }
 
-        /* Resultado Secreto */
+        /* ── SECRET RESULT ── */
         .secret-result {
-            border: 1px solid var(--helix-blue);
-            background: #eefbff;
-            padding: 20px;
+            border: 1px solid rgba(0,245,255,0.3);
+            background: linear-gradient(135deg, rgba(0,30,60,0.9), rgba(0,20,45,0.95));
+            padding: 22px;
             margin-top: 20px;
-            border-radius: 5px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0,245,255,0.08), inset 0 0 30px rgba(0,0,0,0.3);
         }
 
+        /* ── TAGS ── */
         .tag {
             display: inline-block;
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-size: 0.75rem;
-            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 2px;
+            font-size: 0.7rem;
+            font-weight: 700;
             margin-right: 5px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Share Tech Mono', monospace;
         }
+        .tag-bio { background: rgba(255,215,0,0.15); color: #ffd700; border: 1px solid rgba(255,215,0,0.4); }
+        .tag-sec { background: rgba(255,45,74,0.15); color: #ff6b88; border: 1px solid rgba(255,45,74,0.4); }
 
-        .tag-bio {
-            background: #ffeb3b;
-            color: #333;
+        /* Status badges in genoma */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-family: 'Share Tech Mono', monospace;
         }
+        .status-exec { background: rgba(57,255,20,0.1); color: #39ff14; border: 1px solid rgba(57,255,20,0.3); }
+        .status-test { background: rgba(0,245,255,0.1); color: #00f5ff; border: 1px solid rgba(0,245,255,0.3); }
+        .status-plan { background: rgba(255,215,0,0.1); color: #ffd700; border: 1px solid rgba(255,215,0,0.3); }
+        .status-na   { background: rgba(100,120,150,0.1); color: #5a8aaa; border: 1px solid rgba(100,120,150,0.3); }
+        .status-cancel { background: rgba(255,45,74,0.1); color: #ff6b88; border: 1px solid rgba(255,45,74,0.3); }
 
-        .tag-sec {
-            background: #000;
-            color: #fff;
-        }
-
-        /* Dashboard */
+        /* ── DASHBOARD ── */
         .grid-dashboard {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
-
-        /* Ajustado para 3 colunas */
         .dash-card {
-            background: white;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            padding: 24px 20px;
+            border-radius: 8px;
             text-align: center;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: border-pulse 6s ease-in-out infinite;
         }
-
+        .dash-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,245,255,0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
         .dash-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0,245,255,0.15), 0 8px 30px rgba(0,0,0,0.4);
+            transform: translateY(-3px);
+        }
+        .dash-card .big-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+        .dash-card .card-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .dash-card small {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
         }
 
-        /* Projeto Ômega - Modal Corporativo High-Level */
+        /* Dashboard metric strip */
+        .dash-metric-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+        .metric-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 6px;
+            padding: 16px 18px;
+            backdrop-filter: blur(10px);
+        }
+        .metric-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .metric-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0,245,255,0.4);
+        }
+        .metric-status { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+        .dot-online { width: 6px; height: 6px; border-radius: 50%; background: var(--neon-green); animation: status-pulse 2s infinite; box-shadow: 0 0 5px var(--neon-green); }
+        .dot-warn { width: 6px; height: 6px; border-radius: 50%; background: var(--alert-yellow); animation: status-pulse 1.5s infinite; box-shadow: 0 0 5px var(--alert-yellow); }
+        .metric-status span { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--text-secondary); }
+
+        /* ── OMEGA MODAL ── */
         .omega-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(4, 9, 20, 0.85);
-            backdrop-filter: blur(5px);
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(2, 8, 16, 0.92);
+            backdrop-filter: blur(8px);
             z-index: 1000;
             display: none;
             align-items: center;
             justify-content: center;
         }
-
         .omega-modal {
-            background-color: #f8fafc;
-            /* Fundo simulando um documento real */
-            border: 1px solid #94a3b8;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.1);
-            width: 85vw;
-            max-width: 1100px;
-            max-height: 90vh;
-            display: flex;
-            position: relative;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            color: #1e293b;
+            background: linear-gradient(135deg, #080f1e 0%, #060c1a 100%);
+            border: 1px solid rgba(255,45,74,0.4);
+            box-shadow: 0 0 60px rgba(255,45,74,0.15), 0 20px 60px rgba(0,0,0,0.8);
+            width: 85vw; max-width: 1100px; max-height: 90vh;
+            display: flex; position: relative;
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text-primary);
             overflow: hidden;
-            border-radius: 6px;
+            border-radius: 8px;
         }
-
         .omega-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            color: #64748b;
-            font-size: 28px;
-            cursor: pointer;
-            z-index: 10;
-            font-weight: 300;
-            transition: color 0.2s;
+            position: absolute; top: 14px; right: 18px;
+            color: var(--text-secondary); font-size: 26px;
+            cursor: pointer; z-index: 10; font-weight: 300; transition: color 0.2s;
         }
-
-        .omega-close:hover {
-            color: #0f172a;
-        }
+        .omega-close:hover { color: var(--neon-cyan); }
 
         .omega-sidebar {
-            width: 280px;
-            border-right: 1px solid #e2e8f0;
-            padding: 30px 20px;
-            background: #f1f5f9;
-            display: flex;
-            flex-direction: column;
+            width: 260px; min-width: 260px;
+            border-right: 1px solid rgba(255,45,74,0.2);
+            padding: 28px 20px;
+            background: rgba(10,4,10,0.8);
+            display: flex; flex-direction: column;
             z-index: 3;
-            font-family: 'JetBrains Mono', 'Courier New', monospace;
-            /* Fonte tech apenas nos dados */
+            font-family: 'Share Tech Mono', monospace;
         }
-
         .omega-content {
-            flex-grow: 1;
-            padding: 40px 50px;
-            overflow-y: auto;
-            z-index: 3;
-            position: relative;
-            background-image:
-                radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 20px 20px;
-            /* Textura sutil de papel/grid */
+            flex-grow: 1; padding: 36px 44px;
+            overflow-y: auto; z-index: 3; position: relative;
+            background-image: radial-gradient(rgba(255,45,74,0.04) 1px, transparent 1px);
+            background-size: 22px 22px;
         }
-
-        /* Typography and Effects */
         .omega-header {
-            color: #0f172a;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-            font-size: 1.25rem;
-            text-align: left;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            color: #ffcccc;
+            border-bottom: 1px solid rgba(255,45,74,0.3);
+            padding-bottom: 14px; margin-bottom: 24px;
+            font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Orbitron', monospace;
         }
-
         .omega-top-secret-badge {
             display: inline-block;
-            background: #dc2626;
-            color: white;
-            padding: 6px 12px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            border-radius: 4px;
-            text-transform: uppercase;
+            background: linear-gradient(135deg, #7f1010, #cc1a1a);
+            color: #ffcccc; padding: 5px 12px;
+            font-weight: 700; font-size: 0.72rem; letter-spacing: 2px;
+            border-radius: 3px; text-transform: uppercase;
+            border: 1px solid rgba(255,45,74,0.5);
+            box-shadow: 0 0 12px rgba(255,45,74,0.3);
         }
-
         .omega-text {
-            line-height: 1.8;
-            font-size: 1.05rem;
-            color: #334155;
-            text-align: justify;
+            line-height: 1.85; font-size: 0.95rem;
+            color: #a0bcd0; text-align: justify;
         }
-
-        .omega-text p {
-            margin-bottom: 1em;
-        }
-
+        .omega-text p { margin-bottom: 1.1em; }
         .redacted {
-            background-color: #0f172a;
-            color: transparent;
-            padding: 0 4px;
-            cursor: not-allowed;
-            user-select: none;
-            display: inline-block;
-            min-width: 40px;
-            height: 1.2em;
-            vertical-align: middle;
-            border-radius: 2px;
+            background-color: #1a0a0a;
+            border: 1px solid rgba(255,45,74,0.3);
+            color: transparent; padding: 0 4px;
+            cursor: not-allowed; user-select: none;
+            display: inline-block; min-width: 40px;
+            height: 1.2em; vertical-align: middle; border-radius: 2px;
         }
-
-        /* Efeito sutil ao tentar selecionar texto censurado */
-        .redacted::selection {
-            background: #0f172a;
-            color: transparent;
-        }
-
-        .omega-sidebar-item {
-            margin-bottom: 20px;
-            font-size: 0.85rem;
-            color: #64748b;
-        }
-
+        .redacted::selection { background: #1a0a0a; color: transparent; }
+        .omega-sidebar-item { margin-bottom: 18px; font-size: 0.8rem; color: var(--text-secondary); }
         .omega-sidebar-item strong {
-            display: block;
-            color: #0f172a;
-            margin-bottom: 5px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            display: block; color: rgba(255,100,100,0.7);
+            margin-bottom: 4px; font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 1.5px;
         }
-
-        .omega-sidebar-item span {
-            color: #334155;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .omega-status-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
+        .omega-sidebar-item span { color: #c0d0e0; font-size: 0.88rem; }
+        .omega-status-list { list-style: none; padding: 0; margin: 0; }
         .omega-status-list li {
-            display: flex;
-            justify-content: space-between;
-            padding: 4px 0;
-            border-bottom: 1px dashed #cbd5e1;
+            display: flex; justify-content: space-between;
+            padding: 5px 0; border-bottom: 1px dashed rgba(255,45,74,0.15);
+            font-size: 0.82rem;
         }
-
-        .omega-status-list li:last-child {
-            border-bottom: none;
-        }
-
+        .omega-status-list li:last-child { border-bottom: none; }
         .omega-logo-area {
-            text-align: center;
-            margin-top: auto;
-            color: #94a3b8;
-            font-size: 0.75rem;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
+            text-align: center; margin-top: auto;
+            color: rgba(255,80,80,0.4); font-size: 0.65rem;
+            padding-top: 18px; border-top: 1px solid rgba(255,45,74,0.15);
+            letter-spacing: 2px;
         }
-
-        .omega-holo {
-            font-size: 2.5rem;
-            color: #0284c7;
-            margin-bottom: 15px;
-            opacity: 0.8;
-        }
-
-        /* Attachment */
+        .omega-holo { font-size: 2.2rem; margin-bottom: 14px; opacity: 0.7; animation: helix-float 3s ease-in-out infinite; }
         .omega-attachment {
-            margin-top: 40px;
-            padding: 15px 20px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            border-radius: 6px;
-            font-weight: 600;
-            color: #0284c7;
-            font-size: 0.9rem;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-top: 30px; padding: 12px 18px;
+            border: 1px solid rgba(0,245,255,0.25);
+            background: rgba(0,245,255,0.05);
+            display: inline-flex; align-items: center;
+            cursor: pointer; transition: all 0.2s; border-radius: 5px;
+            font-weight: 600; color: var(--neon-cyan); font-size: 0.82rem;
         }
-
         .omega-attachment:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background: rgba(0,245,255,0.12);
+            box-shadow: 0 0 15px rgba(0,245,255,0.2);
         }
+        .omega-attachment svg { width: 18px; height: 18px; margin-right: 10px; fill: currentColor; }
 
-        .omega-attachment svg {
-            width: 20px;
-            height: 20px;
-            margin-right: 10px;
-            fill: currentColor;
-        }
-
-        /* Sec Alert in Sidebar */
-        .sec-alert {
-            background: #fef2f2;
-            border-left: 3px solid #ef4444;
-            padding: 10px;
-            font-size: 0.8rem;
-            color: #991b1b;
-            margin-top: 10px;
-        }
-
-        /* Attachment Viewer */
-        #attachment-viewer {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(15, 23, 42, 0.95);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-        }
-
-        #attachment-viewer img {
-            max-width: 90%;
-            max-height: 90%;
-            border: 4px solid #fff;
-            border-radius: 4px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-        }
-
-        #attachment-viewer-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #fff;
-            font-size: 36px;
-            cursor: pointer;
-            font-family: sans-serif;
-            opacity: 0.7;
-            transition: 0.2s;
-        }
-
-        #attachment-viewer-close:hover {
-            opacity: 1;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        /* Blinking box for Security Logs */
-        @keyframes blink-box {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        .blink-box {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            background: var(--alert-red);
-            border-radius: 2px;
-            animation: blink-box 0.9s step-end infinite;
-            vertical-align: middle;
-            margin-left: 10px;
-        }
-
-        .sec-shortcut {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            background: var(--helix-blue);
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.7rem;
-            margin-left: 10px;
-            vertical-align: middle;
-            transition: background 0.2s;
-            user-select: none;
-        }
-
-        .sec-shortcut:hover {
-            background: var(--helix-dark);
-        }
-
-        /* Zeus popups */
+        /* ── ZEUS & HACK POPUPS (dark cyberpunk) ── */
         .zeus-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
+            display: none; position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: rgba(4,9,20,0.80);
-            backdrop-filter: blur(5px);
-            z-index: 6000;
-            align-items: center;
-            justify-content: center;
+            background: rgba(2,8,16,0.88); backdrop-filter: blur(8px);
+            z-index: 6000; align-items: center; justify-content: center;
         }
-
         .zeus-code-box {
-            background: #f8fafc;
-            border: 1px solid #94a3b8;
-            border-radius: 10px;
-            padding: 36px 40px;
-            max-width: 380px;
-            width: 90%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            text-align: center;
-            position: relative;
+            background: linear-gradient(135deg, #060f1e, #04091a);
+            border: 1px solid var(--border-glow);
+            border-radius: 10px; padding: 36px 40px; max-width: 380px; width: 90%;
+            box-shadow: 0 0 40px rgba(0,245,255,0.1), 0 20px 60px rgba(0,0,0,0.7);
+            text-align: center; position: relative;
         }
-
         .zeus-close-btn {
-            position: absolute;
-            top: 10px; right: 15px;
-            font-size: 22px;
-            cursor: pointer;
-            color: #64748b;
-            font-weight: 300;
-            transition: color 0.2s;
-            line-height: 1;
+            position: absolute; top: 10px; right: 15px; font-size: 22px;
+            cursor: pointer; color: var(--text-secondary); font-weight: 300; line-height: 1; transition: color 0.2s;
         }
-
-        .zeus-close-btn:hover { color: #0f172a; }
-
-        /* Zeus result window */
+        .zeus-close-btn:hover { color: var(--neon-cyan); }
         .zeus-result-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(10,15,30,0.96);
-            backdrop-filter: blur(8px);
-            z-index: 7000;
-            align-items: center;
-            justify-content: center;
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh; background: rgba(5,10,20,0.97);
+            backdrop-filter: blur(10px); z-index: 7000;
+            align-items: center; justify-content: center;
         }
-
         .zeus-result-box {
-            background: #0d1424;
-            border: 1px solid #22d3ee;
-            border-radius: 10px;
-            padding: 40px 50px;
-            max-width: 700px;
-            width: 92%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-            position: relative;
+            background: #050f1e; border: 1px solid #22d3ee;
+            border-radius: 10px; padding: 40px 50px; max-width: 700px; width: 92%;
+            box-shadow: 0 0 40px rgba(34,211,238,0.1), 0 20px 60px rgba(0,0,0,0.8); position: relative;
         }
-
         .zeus-result-close {
-            position: absolute;
-            top: 12px; right: 18px;
-            font-size: 26px;
-            cursor: pointer;
-            color: #94a3b8;
-            font-weight: 300;
-            transition: color 0.2s;
+            position: absolute; top: 12px; right: 18px; font-size: 26px;
+            cursor: pointer; color: var(--text-secondary); font-weight: 300; transition: color 0.2s;
         }
-
-        .zeus-result-close:hover { color: #fff; }
-
+        .zeus-result-close:hover { color: var(--neon-cyan); }
         .zeus-drone-img {
-            width: 100%;
-            max-width: 320px;
-            border: 2px solid #22d3ee;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: opacity 0.2s, box-shadow 0.2s;
-            display: block;
-            margin-top: 20px;
+            width: 100%; max-width: 320px; border: 2px solid #22d3ee; border-radius: 6px;
+            cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s; display: block; margin-top: 20px;
         }
-
-        .zeus-drone-img:hover {
-            opacity: 0.85;
-            box-shadow: 0 0 18px rgba(34,211,238,0.5);
-        }
-
-        /* Zeus drone fullscreen */
+        .zeus-drone-img:hover { opacity: 0.85; box-shadow: 0 0 18px rgba(34,211,238,0.5); }
         .zeus-img-fullscreen {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(0,0,0,0.97);
-            z-index: 9000;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.97); z-index: 9000;
+            align-items: center; justify-content: center; flex-direction: column;
         }
-
         .zeus-img-fullscreen img {
-            max-width: 88%;
-            max-height: 78vh;
-            border: 3px solid #22d3ee;
-            border-radius: 6px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+            max-width: 88%; max-height: 78vh; border: 3px solid #22d3ee;
+            border-radius: 6px; box-shadow: 0 20px 40px rgba(0,0,0,0.7);
         }
-
-        .zeus-img-caption {
-            color: #94a3b8;
-            font-size: 0.85rem;
-            margin-top: 14px;
-            font-style: italic;
-            letter-spacing: 0.3px;
-        }
-
-        .zeus-img-fs-close {
-            position: absolute;
-            top: 18px; right: 28px;
-            font-size: 32px;
-            cursor: pointer;
-            color: #fff;
-            opacity: 0.75;
-            transition: opacity 0.2s;
-        }
-
+        .zeus-img-caption { color: var(--text-secondary); font-size: 0.82rem; margin-top: 14px; font-style: italic; }
+        .zeus-img-fs-close { position: absolute; top: 18px; right: 28px; font-size: 32px; cursor: pointer; color: #fff; opacity: 0.75; transition: opacity 0.2s; }
         .zeus-img-fs-close:hover { opacity: 1; }
+
+        /* ── SECURITY LOGS ── */
+        .blink-box {
+            display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+            background: var(--alert-red); animation: status-pulse 0.9s step-end infinite;
+            vertical-align: middle; margin-left: 10px;
+            box-shadow: 0 0 8px var(--alert-red);
+        }
+        .sec-shortcut {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px;
+            background: rgba(0,245,255,0.1); color: var(--neon-cyan);
+            border: 1px solid var(--border-glow); border-radius: 4px;
+            cursor: pointer; font-size: 0.65rem; margin-left: 10px;
+            vertical-align: middle; transition: all 0.2s; user-select: none;
+        }
+        .sec-shortcut:hover { background: rgba(0,245,255,0.2); box-shadow: 0 0 10px rgba(0,245,255,0.3); }
 
         /* Alpha-779 Attachments */
         .alpha-attachment {
-            display: inline-flex;
-            align-items: center;
-            padding: 10px 18px;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            cursor: pointer;
-            transition: all 0.2s;
-            border-radius: 6px;
-            font-weight: 600;
-            color: #0284c7;
-            font-size: 0.88rem;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-            user-select: none;
+            display: inline-flex; align-items: center;
+            padding: 9px 16px; border: 1px solid var(--border-glow);
+            background: rgba(0,245,255,0.04);
+            cursor: pointer; transition: all 0.2s; border-radius: 5px;
+            font-weight: 600; color: var(--neon-cyan); font-size: 0.82rem;
+            user-select: none; letter-spacing: 1px;
+        }
+        .alpha-attachment:hover {
+            background: rgba(0,245,255,0.1);
+            box-shadow: 0 0 14px rgba(0,245,255,0.2);
         }
 
-        .alpha-attachment:hover {
-            background: #eef2f9;
-            border-color: #0055ff;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        /* Attachment viewer */
+        #attachment-viewer {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(2,8,16,0.97); z-index: 2000;
+            align-items: center; justify-content: center; backdrop-filter: blur(10px);
         }
+        #attachment-viewer img {
+            max-width: 90%; max-height: 90%;
+            border: 2px solid var(--neon-cyan); border-radius: 4px;
+            box-shadow: 0 0 40px rgba(0,245,255,0.2);
+        }
+        #attachment-viewer-close {
+            position: absolute; top: 20px; right: 30px; color: var(--text-secondary);
+            font-size: 36px; cursor: pointer; opacity: 0.7; transition: 0.2s;
+        }
+        #attachment-viewer-close:hover { opacity: 1; color: var(--neon-cyan); }
+
+        .sec-alert {
+            background: rgba(255,45,74,0.08);
+            border-left: 3px solid var(--alert-red);
+            padding: 10px 14px; font-size: 0.78rem;
+            color: rgba(255,150,150,0.9); margin-top: 10px; border-radius: 0 4px 4px 0;
+        }
+
+        .hidden { display: none; }
+
+        /* ── SECURITY HUB CARDS ── */
+        .sec-hub {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 10px;
+        }
+        .sec-hub-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: 12px;
+            padding: 36px 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: border-pulse 6s ease-in-out infinite;
+        }
+        .sec-hub-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(0,245,255,0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .sec-hub-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0,245,255,0.18), 0 10px 40px rgba(0,0,0,0.5);
+            transform: translateY(-4px);
+        }
+        .sec-hub-card .hub-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+        .sec-hub-card .hub-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .sec-hub-card small {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* ── BACK BUTTON ── */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,245,255,0.06);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-dim);
+            padding: 8px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-bottom: 22px;
+        }
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            border-color: var(--border-glow);
+            background: rgba(0,245,255,0.1);
+        }
+
+        /* ── CAMERA GRID ── */
+        .cam-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .cam-card {
+            background: rgba(4,12,25,0.85);
+            border: 1px solid var(--border-dim);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: default;
+            transition: all 0.25s;
+            position: relative;
+        }
+        .cam-card.online {
+            cursor: pointer;
+            border-color: rgba(57,255,20,0.25);
+        }
+        .cam-card.online:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 18px rgba(57,255,20,0.2);
+            transform: translateY(-2px);
+        }
+        .cam-card.offline {
+            opacity: 0.45;
+        }
+        .cam-preview {
+            width: 100%;
+            height: 90px;
+            background: #010508;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .cam-preview-static {
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(
+                0deg,
+                rgba(255,255,255,0.03) 0px,
+                rgba(255,255,255,0.03) 1px,
+                transparent 1px, transparent 3px
+            );
+            animation: data-flow 0.15s linear infinite;
+        }
+        .cam-preview-online-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(57,255,20,0.04) 0%, transparent 70%);
+        }
+        .cam-preview-rec {
+            position: absolute; top: 6px; right: 8px;
+            display: flex; align-items: center; gap: 5px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.6rem; color: #ff4444; letter-spacing: 1px;
+        }
+        .cam-preview-rec .rec-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #ff4444;
+            animation: status-pulse 0.9s step-end infinite;
+            box-shadow: 0 0 6px #ff4444;
+        }
+        .cam-info {
+            padding: 8px 10px;
+        }
+        .cam-name {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cam-status-badge {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.58rem;
+            padding: 1px 7px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+        .cam-status-badge.online { background: rgba(57,255,20,0.12); color: #39ff14; border: 1px solid rgba(57,255,20,0.3); }
+        .cam-status-badge.offline { background: rgba(255,45,74,0.1); color: #ff6b88; border: 1px solid rgba(255,45,74,0.25); }
+
+        /* ── VIDEO PLAYER OVERLAY ── */
+        #vid-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(1,4,10,0.97);
+            backdrop-filter: blur(12px);
+            z-index: 8000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #vid-overlay .vid-header {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--neon-green);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #vid-overlay video {
+            max-width: 88vw;
+            max-height: 74vh;
+            border: 2px solid rgba(57,255,20,0.5);
+            border-radius: 6px;
+            box-shadow: 0 0 40px rgba(57,255,20,0.15), 0 20px 60px rgba(0,0,0,0.8);
+            background: #000;
+        }
+        #vid-close-btn {
+            margin-top: 18px;
+            background: rgba(255,45,74,0.1);
+            color: #ff6b88;
+            border: 1px solid rgba(255,45,74,0.35);
+            padding: 9px 28px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        #vid-close-btn:hover {
+            background: rgba(255,45,74,0.2);
+            box-shadow: 0 0 14px rgba(255,45,74,0.2);
+        }
+
+        /* blinking alert icon */
+        @keyframes blink-alert {
+            0%, 49% { opacity: 1; filter: drop-shadow(0 0 6px var(--alert-red)); }
+            50%, 100% { opacity: 0.2; filter: none; }
+        }
+        .alert-blink {
+            animation: blink-alert 0.9s step-end infinite;
+            color: var(--alert-red);
+            cursor: pointer;
+            font-size: 1rem;
+            vertical-align: middle;
+            margin-left: 8px;
+            user-select: none;
+        }
+        .alert-blink:hover { opacity: 1 !important; text-shadow: 0 0 10px var(--alert-red); }
     </style>
 </head>
 
 <body>
 
     <div id="sidebar">
-        <div class="logo-area"><span class="nav-icon">🧬</span> HELIX DYNAMICS</div>
-        <div class="nav-item active" onclick="showPane('home')"><span class="nav-icon">🏠</span> Dashboard</div>
-        <div class="nav-item" onclick="showPane('logistica')"><span class="nav-icon">📦</span> Logística Global</div>
-        <div class="nav-item" onclick="showPane('genoma')"><span class="nav-icon">🔬</span> P&D Genoma</div>
-        <div class="nav-item" onclick="showPane('financeiro')"><span class="nav-icon">📈</span> Financeiro</div>
-        <div class="nav-item" onclick="showPane('seguranca')"><span class="nav-icon">🛡️</span> Segurança</div>
+        <!-- Animated DNA background -->
+        <div class="dna-bg">
+            <svg width="80" height="800" viewBox="0 0 80 800" xmlns="http://www.w3.org/2000/svg">
+                <!-- DNA double helix repeated for seamless loop -->
+                <g stroke="#00f5ff" stroke-width="1.5" fill="none">
+                    <!-- Strand 1 -->
+                    <path d="M10,0 Q40,20 70,40 Q40,60 10,80 Q40,100 70,120 Q40,140 10,160 Q40,180 70,200 Q40,220 10,240 Q40,260 70,280 Q40,300 10,320 Q40,340 70,360 Q40,380 10,400 Q40,420 70,440 Q40,460 10,480 Q40,500 70,520 Q40,540 10,560 Q40,580 70,600 Q40,620 10,640 Q40,660 70,680 Q40,700 10,720 Q40,740 70,760 Q40,780 10,800"/>
+                    <!-- Strand 2 -->
+                    <path d="M70,0 Q40,20 10,40 Q40,60 70,80 Q40,100 10,120 Q40,140 70,160 Q40,180 10,200 Q40,220 70,240 Q40,260 10,280 Q40,300 70,320 Q40,340 10,360 Q40,380 70,400 Q40,420 10,440 Q40,460 70,480 Q40,500 10,520 Q40,540 70,560 Q40,580 10,600 Q40,620 70,640 Q40,660 10,680 Q40,700 70,720 Q40,740 10,760 Q40,780 70,800"/>
+                    <!-- Base pairs -->
+                    <line x1="10" y1="40" x2="70" y2="40" stroke-opacity="0.5"/>
+                    <line x1="10" y1="120" x2="70" y2="120" stroke-opacity="0.5"/>
+                    <line x1="10" y1="200" x2="70" y2="200" stroke-opacity="0.5"/>
+                    <line x1="10" y1="280" x2="70" y2="280" stroke-opacity="0.5"/>
+                    <line x1="10" y1="360" x2="70" y2="360" stroke-opacity="0.5"/>
+                    <line x1="10" y1="440" x2="70" y2="440" stroke-opacity="0.5"/>
+                    <line x1="10" y1="520" x2="70" y2="520" stroke-opacity="0.5"/>
+                    <line x1="10" y1="600" x2="70" y2="600" stroke-opacity="0.5"/>
+                    <line x1="10" y1="680" x2="70" y2="680" stroke-opacity="0.5"/>
+                    <line x1="10" y1="760" x2="70" y2="760" stroke-opacity="0.5"/>
+                    <!-- Crosslinks -->
+                    <line x1="40" y1="0" x2="40" y2="20" stroke-opacity="0.3"/>
+                    <line x1="40" y1="60" x2="40" y2="80" stroke-opacity="0.3"/>
+                    <line x1="40" y1="160" x2="40" y2="180" stroke-opacity="0.3"/>
+                    <line x1="40" y1="240" x2="40" y2="260" stroke-opacity="0.3"/>
+                    <line x1="40" y1="320" x2="40" y2="340" stroke-opacity="0.3"/>
+                    <line x1="40" y1="400" x2="40" y2="420" stroke-opacity="0.3"/>
+                    <line x1="40" y1="480" x2="40" y2="500" stroke-opacity="0.3"/>
+                    <line x1="40" y1="560" x2="40" y2="580" stroke-opacity="0.3"/>
+                    <line x1="40" y1="640" x2="40" y2="660" stroke-opacity="0.3"/>
+                    <line x1="40" y1="720" x2="40" y2="740" stroke-opacity="0.3"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="logo-area">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="margin-bottom:6px;" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6 2 3 7 3 12s3 10 9 10 9-5 9-10S18 2 12 2z" stroke="#00f5ff" stroke-width="1.5" fill="none"/>
+                <path d="M8 8 Q12 10 16 8 Q12 6 8 8" stroke="#00f5ff" stroke-width="1" fill="rgba(0,245,255,0.15)"/>
+                <path d="M8 16 Q12 18 16 16 Q12 14 8 16" stroke="#00f5ff" stroke-width="1" fill="rgba(0,245,255,0.15)"/>
+                <line x1="12" y1="6" x2="12" y2="18" stroke="#00f5ff" stroke-width="0.8" opacity="0.5"/>
+            </svg>
+            HELIX DYNAMICS
+            <span class="logo-sub">GLOBAL INTRANET // v4.2.1</span>
+        </div>
+
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item active" onclick="showPane('home')"><span class="nav-icon">⬡</span> Dashboard</div>
+
+        <div class="nav-section-label">Módulos</div>
+        <div class="nav-item" onclick="showPane('logistica')"><span class="nav-icon">◈</span> Logística Global</div>
+        <div class="nav-item" onclick="showPane('genoma')"><span class="nav-icon">🧬</span> P&D Genoma</div>
+        <div class="nav-item" onclick="showPane('financeiro')"><span class="nav-icon">◉</span> Financeiro</div>
+        <div class="nav-item" onclick="showPane('seguranca')"><span class="nav-icon">⬟</span> Segurança</div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-status">
+                <div><span class="online-dot"></span> SISTEMA ONLINE</div>
+                <div style="margin-top:3px; opacity:0.5;">BRA-ES-01 // CLUSTER-A</div>
+                <div style="margin-top:3px; opacity:0.5;">ENC: AES-1024-BIO</div>
+            </div>
+        </div>
     </div>
 
     <div id="main-content">
         <header>
-            <div><strong>SISTEMA:</strong> ONLINE // <strong>SERVIDOR:</strong> BRA-SP-01</div>
+            <div class="header-left"><strong>SISTEMA:</strong> ONLINE // <strong>SERVIDOR:</strong> BRA-ES-01 // <strong>UPTIME:</strong> 99.97%</div>
             <div class="user-profile">
-                <div style="margin-right:10px; text-align:right;">
-                    <div>ADMINISTRADOR</div>
-                    <div style="font-size: 0.8rem; color: #888;">ID: 9982-X-ADMIN</div>
+                <div style="margin-right:12px; text-align:right;">
+                    <div class="user-name">ADMINISTRADOR</div>
+                    <div class="user-id">ID: 9982-X-ADMIN</div>
                 </div>
                 <span class="security-badge">NÍVEL 5</span>
             </div>
@@ -728,22 +1103,75 @@
 
         <div id="pane-home" class="content-pane active-pane">
             <h2>Visão Geral Operacional</h2>
+
+            <!-- Animated DNA banner -->
+            <div style="position:relative; overflow:hidden; border:1px solid rgba(0,245,255,0.15); border-radius:8px; margin-bottom:22px; background:rgba(0,15,30,0.6); backdrop-filter:blur(10px); padding:20px 24px; display:flex; align-items:center; gap:24px;">
+                <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0; animation: helix-float 3s ease-in-out infinite;">
+                    <defs>
+                        <linearGradient id="dnaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#00f5ff"/>
+                            <stop offset="100%" stop-color="#39ff14"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="30" cy="30" rx="22" ry="22" fill="none" stroke="url(#dnaGrad)" stroke-width="1.5" opacity="0.5"/>
+                    <path d="M10,30 Q30,10 50,30 Q30,50 10,30" fill="none" stroke="url(#dnaGrad)" stroke-width="2"/>
+                    <path d="M10,30 Q30,50 50,30 Q30,10 10,30" fill="none" stroke="#00f5ff" stroke-width="2" opacity="0.5"/>
+                    <line x1="10" y1="30" x2="50" y2="30" stroke="#00f5ff" stroke-width="0.8" opacity="0.4"/>
+                    <circle cx="30" cy="30" r="4" fill="url(#dnaGrad)" opacity="0.8"/>
+                </svg>
+                <div>
+                    <div style="font-family:'Orbitron',monospace; font-size:0.7rem; color:#00f5ff; letter-spacing:3px; margin-bottom:4px;">HELIX DYNAMICS — INTRANET CORPORATIVA</div>
+                    <div style="font-family:'Share Tech Mono',monospace; font-size:0.65rem; color:#5a8aaa;">Sessão autenticada // Nível de Acesso: ADMINISTRADOR // Encriptação: AES-1024-BIO // Data: 2045-04-22</div>
+                </div>
+                <!-- Decorative circuit lines -->
+                <svg style="position:absolute;right:0;top:0;opacity:0.08;" width="200" height="80" viewBox="0 0 200 80">
+                    <path d="M0,40 L30,40 L50,20 L80,20 L100,40 L140,40 L160,60 L200,60" stroke="#00f5ff" fill="none" stroke-width="1"/>
+                    <path d="M0,60 L20,60 L40,40 L70,40 L90,20 L120,20 L140,40 L200,40" stroke="#39ff14" fill="none" stroke-width="0.8"/>
+                    <circle cx="50" cy="20" r="3" fill="#00f5ff"/>
+                    <circle cx="100" cy="40" r="3" fill="#39ff14"/>
+                    <circle cx="160" cy="60" r="3" fill="#00f5ff"/>
+                </svg>
+            </div>
+
             <div class="grid-dashboard">
                 <div class="dash-card" onclick="showPane('logistica')">
-                    <div class="big-icon">📦</div>Logística<br><small>12.400 Remessas</small>
+                    <span class="big-icon">◈</span>
+                    <div class="card-title">Logística</div>
+                    <small>12.400 Remessas Ativas</small>
                 </div>
                 <div class="dash-card" onclick="showPane('genoma')">
-                    <div class="big-icon">🔬</div>P&D<br><small>48 Projetos Ativos</small>
+                    <span style="font-size:2.2rem; display:block; margin-bottom:10px;">🧬</span>
+                    <div class="card-title">P&D Genoma</div>
+                    <small>48 Projetos Ativos</small>
                 </div>
                 <div class="dash-card" onclick="showPane('seguranca')">
-                    <div class="big-icon">🛡️</div>Segurança<br><small>Alerta Amarelo</small>
+                    <span class="big-icon">⬟</span>
+                    <div class="card-title">Segurança</div>
+                    <small style="color:#ffd700;">⚠ Alerta Amarelo</small>
                 </div>
             </div>
-            <br>
-            <div style="background: white; padding: 20px;">
-                <h3>Status do Sistema</h3>
-                <p>✅ Servidores América do Sul: <span style="color:green">Operacionais</span></p>
-                <p>✅ Firewall Perímetro Externo: <span style="color:green">Operacional</span></p>
+
+            <div class="dash-metric-bar">
+                <div class="metric-panel">
+                    <div class="metric-label">Servidores Sul-Am.</div>
+                    <div class="metric-value">99.97%</div>
+                    <div class="metric-status"><div class="dot-online"></div><span>Cluster BRA-ES-01 // ONLINE</span></div>
+                </div>
+                <div class="metric-panel">
+                    <div class="metric-label">Firewall Perimetral</div>
+                    <div class="metric-value">ATIVO</div>
+                    <div class="metric-status"><div class="dot-online"></div><span>SHIELD v4.2 // Sem Ameaças</span></div>
+                </div>
+                <div class="metric-panel">
+                    <div class="metric-label">Alerta de Segurança</div>
+                    <div class="metric-value" style="color:#ffd700; text-shadow: 0 0 15px rgba(255,215,0,0.4);">AMARELO</div>
+                    <div class="metric-status"><div class="dot-warn"></div><span>Monitoramento Intensificado</span></div>
+                </div>
+                <div class="metric-panel">
+                    <div class="metric-label">Projetos P&D Ativos</div>
+                    <div class="metric-value">48</div>
+                    <div class="metric-status"><div class="dot-online"></div><span>5 Classificados Nível 5</span></div>
+                </div>
             </div>
         </div>
 
@@ -812,13 +1240,13 @@
                         <td>PROJETO LEVIATÃ</td>
                         <td>A definir</td>
                         <td>Amplificação Cognitiva</td>
-                        <td>Em Planejamento</td>
+                        <td><span class="status-badge status-plan">Em Planejamento</span></td>
                     </tr>
                     <tr>
                         <td>Síntese Proteíca HX-9</td>
                         <td>Dra. M. Tanaka</td>
                         <td>Farmacologia Avançada</td>
-                        <td>Não Iniciado</td>
+                        <td><span class="status-badge status-na">Não Iniciado</span></td>
                     </tr>
                     <tr>
                         <td>PROJETO BASILISCO</td>
@@ -836,7 +1264,7 @@
                         <td>PROJETO PANDORA</td>
                         <td>A definir</td>
                         <td>Modificação Comportamental</td>
-                        <td>Cancelado</td>
+                        <td><span class="status-badge status-cancel">Cancelado</span></td>
                     </tr>
                     <tr>
                         <td>Estabilização Célula-Tronco</td>
@@ -999,124 +1427,81 @@
         </div>
 
         <div id="pane-seguranca" class="content-pane">
-            <h2>Logs de Segurança <span class="blink-box"></span><span class="sec-shortcut" onclick="openZeusCodePopup()" title="Acesso restrito">▶</span></h2>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th style="width:140px">ID</th>
-                        <th>EVENTO</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>SEC-2045-0081</td>
-                        <td>Tentativa de invasão cibernética ao servidor BRA-SP-01 detectada e bloqueada pelo firewall
-                            perimetral.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0082</td>
-                        <td>Acesso não autorizado ao Laboratório B-7 (Ala Restrita). Funcionário detido pela segurança
-                            interna.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0083</td>
-                        <td>Drone de entrega interceptado no perímetro externo da sede. Nenhuma carga suspeita
-                            identificada.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0084</td>
-                        <td>Jornal Gazetilha Prime publicou matéria crítica sobre práticas de contratação da Helix
-                            Dynamics. Departamento jurídico notificado.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0085</td>
-                        <td>Funcionário do setor de logística encontrado em estado de embriaguez na área de carga.
-                            Afastamento imediato.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0086</td>
-                        <td>Protocolos de confinamento ativados no Laboratório C-2 após rompimento de amôstra biológica.
-                            Nenhuma contaminação externa confirmada.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0087</td>
-                        <td>Vazamento de documento interno referente ao Projeto Quimera detectado em rede externa.
-                            Origem rastreada.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0088</td>
-                        <td>Veículo não identificado estacionado por 3h nas imediões da entrada sul da sede. NVPD
-                            acionado.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0089</td>
-                        <td>Tentativa de phishing direcionada a membros sênior do conselho detectada. 2 funcionários
-                            clícaram em link malicioso.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0090</td>
-                        <td>Manifestação de ativistas anti-corp no lobby principal. Segurança dispersou o grupo sem
-                            registo de violência.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0091</td>
-                        <td>Sinal de implante cibernético não cadastrado detectado no setor P&amp;D. Investigação em
-                            andamento.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0092</td>
-                        <td>Jornal Nova Vitória Today publicou editorial associando Helix Dynamics a irregularidades nos
-                            testes clínicos. Relatório de crise emitido.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0093</td>
-                        <td>Falha no sistema de câmeras do estacionamento subterrâneo por 47 minutos. Causa: sobrecarga
-                            elétrica.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0094</td>
-                        <td>Tentativa de subornô a guarda de segurança no acesso VIP registrada. Guarda reportou o
-                            incidente conforme protocolo.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0095</td>
-                        <td>Invasão física ao depósito de equipamentos (Bloco D). Dois itens de hardware de laboratório
-                            subtraídos.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0096</td>
-                        <td>Alerta de movimento anômalo no corredor restrito L-4 às 03h14. Câmeras confirmaram falso
-                            alarme causado por falha de sensor.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0097</td>
-                        <td>Ex-funcionário demitido tentou acessar o sistema interno com credenciais antigas. Acesso
-                            negado automaticamente.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0098</td>
-                        <td>Incidente com netrunner contratado: acesso indevido a arquivos confidenciais além do escopo
-                            autorizado.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0099</td>
-                        <td>Inversão de dados em 3 registros de cobaia no sistema interno. Suspeita de manipulação
-                            intencional. Auditoria aberta.</td>
-                    </tr>
-                    <tr>
-                        <td>SEC-2045-0100</td>
-                        <td>Arasaka Security notificou possível operação de inteligência rival nas imediões da sede.
-                            Status: monitoramento ativo.</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2" class="pagination-row">Exibindo 1-20 de 5.200 registros | Próxima Página
-                            &gt;&gt;</td>
-                    </tr>
-                </tfoot>
-            </table>
+
+            <!-- SECURITY HUB: escolha inicial -->
+            <div id="sec-hub-view">
+                <h2>Central de Segurança</h2>
+                <div class="sec-hub">
+                    <div class="sec-hub-card" onclick="showSecView('logs')">
+                        <span class="hub-icon">🔒</span>
+                        <div class="hub-title">LOGS DE SEGURANÇA</div>
+                        <small>5.200 registros ativos &bull; Monitoramento contínuo</small>
+                    </div>
+                    <div class="sec-hub-card" onclick="showSecView('cameras')">
+                        <span class="hub-icon">📹</span>
+                        <div class="hub-title">LIVE FEED</div>
+                        <small>24 câmeras &bull; 6 online</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGS VIEW -->
+            <div id="sec-logs-view" style="display:none;">
+                <div class="btn-back" onclick="showSecView('hub')">← Voltar</div>
+                <h2>Logs de Segurança <span class="blink-box"></span><span class="alert-blink" onclick="openZeusResult()" title="Alerta classificado">⚠</span></h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:160px">ID</th>
+                            <th>EVENTO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SEC-2045-0081</td><td>Tentativa de invasão cibernética ao servidor BRA-ES-01 detectada e bloqueada pelo firewall perimetral.</td></tr>
+                        <tr><td>SEC-2045-0082</td><td>Acesso não autorizado ao Laboratório B-7 (Ala Restrita). Funcionário detido pela segurança interna.</td></tr>
+                        <tr><td>SEC-2045-0083</td><td>Drone de entrega interceptado no perímetro externo da sede. Nenhuma carga suspeita identificada.</td></tr>
+                        <tr><td>SEC-2045-0084</td><td>Jornal Gazetilha Prime publicou matéria crítica sobre práticas de contratação da Helix Dynamics. Departamento jurídico notificado.</td></tr>
+                        <tr><td>SEC-2045-0085</td><td>Funcionário do setor de logística encontrado em estado de embriaguez na área de carga. Afastamento imediato.</td></tr>
+                        <tr><td>SEC-2045-0086</td><td>Protocolos de confinamento ativados no Laboratório C-2 após rompimento de amostra biológica. Nenhuma contaminação externa confirmada.</td></tr>
+                        <tr><td>SEC-2045-0087</td><td>Vazamento de documento interno referente ao Projeto Quimera detectado em rede externa. Origem rastreada.</td></tr>
+                        <tr><td>SEC-2045-0088</td><td>Veículo não identificado estacionado por 3h nas imediações da entrada sul da sede. NVPD acionado.</td></tr>
+                        <tr><td>SEC-2045-0089</td><td>Tentativa de phishing direcionada a membros sênior do conselho detectada. 2 funcionários clicaram em link malicioso.</td></tr>
+                        <tr><td>SEC-2045-0090</td><td>Manifestação de ativistas anti-corp no lobby principal. Segurança dispersou o grupo sem registro de violência.</td></tr>
+                        <tr><td>SEC-2045-0091</td><td>Sinal de implante cibernético não cadastrado detectado no setor P&amp;D. Investigação em andamento.</td></tr>
+                        <tr><td>SEC-2045-0092</td><td>Jornal Nova Vitória Today publicou editorial associando Helix Dynamics a irregularidades nos testes clínicos. Relatório de crise emitido.</td></tr>
+                        <tr><td>SEC-2045-0093</td><td>Falha no sistema de câmeras do estacionamento subterrâneo por 47 minutos. Causa: sobrecarga elétrica.</td></tr>
+                        <tr><td>SEC-2045-0094</td><td>Tentativa de suborno a guarda de segurança no acesso VIP registrada. Guarda reportou o incidente conforme protocolo.</td></tr>
+                        <tr><td>SEC-2045-0095</td><td>Invasão física ao depósito de equipamentos (Bloco D). Dois itens de hardware de laboratório subtraídos.</td></tr>
+                        <tr><td>SEC-2045-0096</td><td>Alerta de movimento anômalo no corredor restrito L-4 às 03h14. Câmeras confirmaram falso alarme causado por falha de sensor.</td></tr>
+                        <tr><td>SEC-2045-0097</td><td>Ex-funcionário demitido tentou acessar o sistema interno com credenciais antigas. Acesso negado automaticamente.</td></tr>
+                        <tr><td>SEC-2045-0098</td><td>Incidente com netrunner contratado: acesso indevido a arquivos confidenciais além do escopo autorizado.</td></tr>
+                        <tr><td>SEC-2045-0099</td><td>Inversão de dados em 3 registros de cobaia no sistema interno. Suspeita de manipulação intencional. Auditoria aberta.</td></tr>
+                        <tr><td>SEC-2045-0100</td><td>Arasaka Security notificou possível operação de inteligência rival nas imediações da sede. Status: monitoramento ativo.</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="2" class="pagination-row">Exibindo 1-20 de 5.200 registros | Próxima Página &gt;&gt;</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- CAMERAS VIEW -->
+            <div id="sec-cameras-view" style="display:none;">
+                <div class="btn-back" onclick="showSecView('hub')">← Voltar</div>
+                <h2>Live Feed — Câmeras de Segurança</h2>
+                <div class="cam-grid" id="cam-grid"></div>
+            </div>
+
         </div>
+    </div>
+
+    <!-- VIDEO PLAYER OVERLAY -->
+    <div id="vid-overlay">
+        <div class="vid-header">
+            <span class="rec-dot" style="width:8px;height:8px;border-radius:50%;background:#39ff14;display:inline-block;animation:status-pulse 0.9s step-end infinite;box-shadow:0 0 6px #39ff14;"></span>
+            <span id="vid-label">CAM-00 // LIVE</span>
+        </div>
+        <video id="vid-player" controls autoplay></video>
+        <button id="vid-close-btn" onclick="closeVidPlayer()">✕ Fechar</button>
     </div>
 
     <!-- OMEGA PROJECT OVERLAY -->
@@ -1267,15 +1652,15 @@
         <div class="zeus-code-box">
             <span class="zeus-close-btn" onclick="closeZeusCodePopup()">×</span>
             <div style="font-size:1.8rem; margin-bottom:10px;">🔐</div>
-            <div style="font-weight:800; font-size:1rem; color:#002266; letter-spacing:0.5px; margin-bottom:6px;">ACESSO RESTRITO</div>
-            <div style="font-size:0.78rem; color:#64748b; margin-bottom:22px; font-family:monospace;">HELIX // Nível 5 Auth</div>
+            <div style="font-weight:800; font-size:1rem; color:var(--neon-cyan); letter-spacing:2px; margin-bottom:4px; font-family:'Orbitron',monospace;">ACESSO RESTRITO</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:22px; font-family:'Share Tech Mono',monospace;">HELIX // Nível 5 Auth // Criptografia Ativa</div>
             <input type="password" id="zeus-code-input" placeholder="Insira o código de acesso"
-                style="width:100%; padding:10px; border:1px solid #94a3b8; border-radius:6px; font-size:0.95rem; text-align:center; box-sizing:border-box; margin-bottom:14px;"
+                style="width:100%; padding:10px; border:1px solid var(--border-glow); background:rgba(0,10,25,0.9); color:var(--neon-cyan); border-radius:6px; font-family:'Share Tech Mono',monospace; font-size:0.9rem; text-align:center; box-sizing:border-box; margin-bottom:14px; outline:none;"
                 onkeydown="if(event.key==='Enter') submitZeusCode()">
-            <div id="zeus-code-error" style="display:none; color:#dc2626; font-size:0.8rem; margin-bottom:10px;">⚠️ Código inválido.</div>
+            <div id="zeus-code-error" style="display:none; color:#ff6b88; font-size:0.8rem; margin-bottom:10px; font-family:'Share Tech Mono',monospace;">⚠ Código inválido.</div>
             <button onclick="submitZeusCode()"
-                style="background:#002266; color:#fff; border:none; padding:10px 30px; border-radius:6px; font-size:0.9rem; font-weight:700; cursor:pointer; width:100%; transition:background 0.2s;"
-                onmouseover="this.style.background='#0055ff'" onmouseout="this.style.background='#002266'">CONFIRMAR</button>
+                style="background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(0,245,255,0.05)); color:var(--neon-cyan); border:1px solid var(--border-glow); padding:10px 30px; border-radius:6px; font-size:0.85rem; font-weight:700; cursor:pointer; width:100%; transition:all 0.2s; font-family:'Share Tech Mono',monospace; letter-spacing:2px;"
+                onmouseover="this.style.background='rgba(0,245,255,0.2)'; this.style.boxShadow='0 0 15px rgba(0,245,255,0.2)'" onmouseout="this.style.background='linear-gradient(135deg,rgba(0,245,255,0.15),rgba(0,245,255,0.05))'; this.style.boxShadow='none'">CONFIRMAR</button>
         </div>
     </div>
 
@@ -1384,7 +1769,7 @@
                             </div>
                         </div>
                         <br>
-                        <div style="background:#fff; padding:10px; border:1px dashed #ccc;">
+                        <div style="background:rgba(0,15,35,0.9); padding:14px 16px; border:1px dashed rgba(0,245,255,0.4); border-radius:5px; color:#c8e8ff; font-family:'Share Tech Mono',monospace; font-size:0.82rem; line-height:1.9;">
                             <strong>LOGÍSTICA DE TRANSPORTE:</strong><br>
                             1. Coleta na sede da Helix Dynamics via caminhão autônomo blindado Goliath-7<br>
                             2. Transferência para trem da Helix Dynamics<br>
@@ -1564,12 +1949,10 @@
             document.getElementById('hack-overlay').style.display = 'none';
         }
 
-        // === 7. ZEUS SECURITY CODE ===
+        // === 7. ZEUS SECURITY CODE (acesso direto, sem senha) ===
         function openZeusCodePopup() {
-            const input = document.getElementById('zeus-code-input');
-            if (input) { input.value = ''; }
-            document.getElementById('zeus-code-error').style.display = 'none';
-            document.getElementById('zeus-code-overlay').style.display = 'flex';
+            // Mantido para compatibilidade, mas agora abre direto
+            openZeusResult();
         }
 
         function closeZeusCodePopup() {
@@ -1577,13 +1960,7 @@
         }
 
         function submitZeusCode() {
-            const val = document.getElementById('zeus-code-input').value;
-            if (val === 'zeus') {
-                closeZeusCodePopup();
-                openZeusResult();
-            } else {
-                document.getElementById('zeus-code-error').style.display = 'block';
-            }
+            openZeusResult();
         }
 
         function openZeusResult() {
@@ -1592,6 +1969,94 @@
 
         function closeZeusResult() {
             document.getElementById('zeus-result-overlay').style.display = 'none';
+        }
+
+        // === 8. SECURITY HUB NAVIGATION ===
+        function showSecView(view) {
+            document.getElementById('sec-hub-view').style.display = 'none';
+            document.getElementById('sec-logs-view').style.display = 'none';
+            document.getElementById('sec-cameras-view').style.display = 'none';
+            if (view === 'hub') {
+                document.getElementById('sec-hub-view').style.display = 'block';
+            } else if (view === 'logs') {
+                document.getElementById('sec-logs-view').style.display = 'block';
+            } else if (view === 'cameras') {
+                document.getElementById('sec-cameras-view').style.display = 'block';
+                buildCameraGrid();
+            }
+        }
+
+        // === 9. CAMERA GRID ===
+        const CAMERAS = [
+            { id: 'CAM-01', name: 'Lobby Principal', online: true,  file: 'cam_1.mp4' },
+            { id: 'CAM-02', name: 'Corredor A — Térreo', online: false },
+            { id: 'CAM-03', name: 'Estacionamento B1', online: false },
+            { id: 'CAM-04', name: 'Elevador Central', online: true,  file: 'cam_2.mp4' },
+            { id: 'CAM-05', name: 'Recepção VIP', online: false },
+            { id: 'CAM-06', name: 'Lab. C-2 — Acesso', online: true,  file: 'cam_3.mp4' },
+            { id: 'CAM-07', name: 'Ala Restrita B-7', online: false },
+            { id: 'CAM-08', name: 'Perímetro Norte', online: false },
+            { id: 'CAM-09', name: 'Sala de Servidores', online: true,  file: 'cam_4.mp4' },
+            { id: 'CAM-10', name: 'Bloco D — Depósito', online: false },
+            { id: 'CAM-11', name: 'Corredor L-4', online: false },
+            { id: 'CAM-12', name: 'Heliporto — Topo', online: true,  file: 'cam_5.mp4' },
+            { id: 'CAM-13', name: 'Saída de Emergência', online: false },
+            { id: 'CAM-14', name: 'Laboratório A-1', online: false },
+            { id: 'CAM-15', name: 'Acesso Subterrâneo', online: false },
+            { id: 'CAM-16', name: 'Sala de Reuniões 42', online: true,  file: 'cam_6.mp4' },
+            { id: 'CAM-17', name: 'Corredor P&D Norte', online: false },
+            { id: 'CAM-18', name: 'Carga e Descarga', online: false },
+            { id: 'CAM-19', name: 'Escada Serviço S3', online: false },
+            { id: 'CAM-20', name: 'Perímetro Sul', online: false },
+            { id: 'CAM-21', name: 'Corredor Executivo', online: false },
+            { id: 'CAM-22', name: 'Cofre — Nível B2', online: false },
+            { id: 'CAM-23', name: 'Entrada Funcionários', online: false },
+            { id: 'CAM-24', name: 'Terraço — Nível 42', online: false },
+        ];
+
+        let camGridBuilt = false;
+        function buildCameraGrid() {
+            if (camGridBuilt) return;
+            camGridBuilt = true;
+            const grid = document.getElementById('cam-grid');
+            CAMERAS.forEach(cam => {
+                const card = document.createElement('div');
+                card.className = 'cam-card ' + (cam.online ? 'online' : 'offline');
+                if (cam.online) {
+                    card.onclick = () => openVidPlayer(cam.file, cam.id);
+                }
+                card.innerHTML = `
+                    <div class="cam-preview">
+                        ${cam.online
+                            ? '<div class="cam-preview-online-bg"></div><div class="cam-preview-rec"><span class="rec-dot"></span>REC</div><span style="position:relative;z-index:1;font-size:1.2rem;">🎥</span>'
+                            : '<div class="cam-preview-static"></div><span style="position:relative;z-index:1;font-size:1.2rem;opacity:0.5;">📵</span>'}
+                    </div>
+                    <div class="cam-info">
+                        <div class="cam-name">${cam.id}</div>
+                        <span class="cam-status-badge ${cam.online ? 'online' : 'offline'}">${cam.online ? '● ONLINE' : '○ OFFLINE'}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // === 10. VIDEO PLAYER ===
+        function openVidPlayer(file, camId) {
+            const overlay = document.getElementById('vid-overlay');
+            const player = document.getElementById('vid-player');
+            const label = document.getElementById('vid-label');
+            label.textContent = camId + ' // LIVE';
+            player.src = 'videos/' + file;
+            player.load();
+            player.play().catch(() => {});
+            overlay.style.display = 'flex';
+        }
+
+        function closeVidPlayer() {
+            const player = document.getElementById('vid-player');
+            player.pause();
+            player.src = '';
+            document.getElementById('vid-overlay').style.display = 'none';
         }
 
         function openZeusDroneFullscreen() {
